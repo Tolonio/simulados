@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CIV107 Simulado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* VOICE: caderno de estudo de engenharia, direto e calmo
+   IDEA: folha de exercício de prancheta, enunciado em cima, resolução na folha seguinte
+   PICTURE: a própria questão com seu desenho técnico (viga, seção, elemento de tensão)
+   COLOUR and TYPE: pedra, preto, tijolo como acento; Schibsted Grotesk
+   LAYOUT: barra de provas, abas Praticar/Teoria, cartão central de questão */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#221f1c);--ink:light-dark(#141210,#ece8e2);--mute:light-dark(#625d56,#a9a39a);--line:light-dark(#cfcac2,#3a3530);--acc:#c8371e;--acc2:light-dark(#fbe9e5,#3a1f19);--ok:light-dark(#1d6b3a,#6fd39a);--okbg:light-dark(#e3f3e8,#16301f);--bad:light-dark(#b3261e,#ff8a80);--badbg:light-dark(#fbe4e2,#3a1b19)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(4vw,14px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--ink);color:var(--bg);padding:18px 0 0}
+header h1{margin:0;font-size:clamp(24px,4vw,34px);line-height:1.1;font-weight:700}
+header p{margin:4px 0 14px;color:light-dark(#cfc9c0,#625d56);font-size:15px}
+.provas{display:flex;gap:4px;flex-wrap:wrap}
+.provas button{background:transparent;border:0;border-radius:8px 8px 0 0;padding:10px 18px;min-height:44px;color:light-dark(#cfc9c0,#4a453f);font-weight:700}
+.provas button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+.provas button:disabled{opacity:.45;cursor:default}
+.provas small{font-weight:400;font-size:13px;margin-left:6px}
+</style>
+<header><div class="wrap">
+<h1>Resistência dos Materiais · Simulado</h1>
+<p>CIV107 · UFOP · questões no estilo das listas, com dica de fórmulas e resolução</p>
+<nav class="provas" id="provas"></nav>
+</div></header>
+
+<style>
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:18px 0 6px}
+.seg{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button{border:0;background:transparent;border-radius:8px;padding:8px 14px;min-height:40px;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.score{margin-left:auto;font-size:14px;color:var(--mute)}
+.score b{color:var(--ink);font-size:16px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:8px 0 14px}
+.chips button{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:6px 12px;min-height:36px;font-size:14px}
+.chips button[aria-pressed=true]{border-color:var(--acc);background:var(--acc2);color:var(--ink);font-weight:700}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style>
+<main class="wrap">
+<div class="bar">
+ <div class="seg" role="group" aria-label="Modo"><button id="mPr" aria-pressed="true">Praticar</button><button id="mTh" aria-pressed="false">Teoria e formulário</button></div>
+ <div class="score" id="score"></div>
+</div>
+<div id="view"></div>
+</main>
+
+<style>
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:28px}
+.qhead{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:16px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.qhead h2{margin:0;font-size:21px;line-height:1.2}
+.qhead .tag{font-size:13px;color:var(--mute)}
+.qbody{padding:18px 20px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px}
+@media(max-width:700px){.qbody{grid-template-columns:minmax(0,1fr)}}
+.enun{font-size:17px}
+.figbox{background:light-dark(#f4f2ee,#1b1916);border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;align-items:center;justify-content:center;min-height:160px}
+.figbox svg{width:100%;height:auto;max-height:240px}
+.parts{display:grid;gap:10px;margin-top:16px}
+.part{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;gap:8px;align-items:center}
+.part label{font-weight:700;font-size:15px}
+.part input{width:100%;font:inherit;font-size:16px;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.part .u{font-size:14px;color:var(--mute);white-space:nowrap;min-width:3.5em}
+.acts{display:flex;gap:10px;flex-wrap:wrap;padding:0 20px 18px}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:10px 16px;min-height:44px;font-weight:500}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.hint{margin:0 20px 18px;padding:14px 16px;border-left:4px solid var(--acc);background:var(--acc2);border-radius:0 10px 10px 0}
+.hint h3,.res h3{margin:0 0 8px;font-size:15px}
+.hint ul{margin:0;padding-left:18px}.hint li{margin:6px 0}
+.nav{display:flex;justify-content:space-between;gap:10px;padding:14px 20px;border-top:1px solid var(--line);flex-wrap:wrap;align-items:center}
+.nav .pos{font-size:14px;color:var(--mute)}
+</style>
+
+<style>
+.res{padding:18px 20px;display:grid;gap:18px}
+.vt{width:100%;border-collapse:collapse;font-size:15px}
+.vt th,.vt td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}
+.vt th:first-child,.vt td:first-child{text-align:left}
+.vt td{font-variant-numeric:tabular-nums;white-space:nowrap}
+.vt .ok{color:var(--ok);font-weight:700}.vt .bad{color:var(--bad);font-weight:700}
+.verdict{padding:12px 16px;border-radius:10px;font-weight:700}
+.verdict.ok{background:var(--okbg);color:var(--ok)}.verdict.bad{background:var(--badbg);color:var(--bad)}
+.steps{margin:0;padding-left:22px}.steps li{margin:10px 0;padding-left:4px}
+.interp{padding:14px 16px;border:1px dashed var(--line);border-radius:10px}
+.scroll{overflow-x:auto}
+.katex{font-size:1.05em}
+</style>
+
+<style>
+.th{display:grid;gap:22px;margin-bottom:28px}
+.th .card{padding:20px}
+.th h2{margin:0 0 6px;font-size:24px;line-height:1.15}
+.th .intro{margin:0 0 14px;color:var(--mute);max-width:70ch}
+.fl{display:grid;gap:0;border-top:1px solid var(--line)}
+.fr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+@media(max-width:700px){.fr{grid-template-columns:minmax(0,1fr)}}
+.fr .m{overflow-x:auto;padding:4px 0}
+.fr .d{font-size:15px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:16px}
+@media(max-width:700px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cols h3{margin:0 0 6px;font-size:16px}
+.cols ul{margin:0;padding-left:18px;font-size:15px}.cols li{margin:5px 0}
+.trap h3{color:var(--acc)}
+.toc{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.toc a{flex:none;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--acc);padding:4px 2px;font-size:15px}
+.empty{padding:40px 20px;text-align:center;color:var(--mute)}
+</style>
+
+<script type="application/json" id="data">__DATA__</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const TOP = {flexao:'Flexão',cisalhamento:'Cisalhamento em vigas',deflexao:'Deflexão',torcao:'Torção',flambagem:'Flambagem',tensoes:'Estado de tensões',
+  estatica:'Estática e reações',vigas:'Esforços em vigas',trelicas:'Treliças',axial:'Tensão normal e FS',cisal:'Cisalhamento médio e ligações',deform:'Deformação, Hooke e Poisson',termica:'Temperatura e hiperestáticos'};
+const PROVAS = [['P1','P1'],['P2','P2'],['P3','P3'],['G','Geral']];
+const S = {prova:'P3', mode:'pr', topic:'all', idx:0, stage:'q', hint:false, ans:{}};
+let score = {};
+try{ score = JSON.parse(localStorage.getItem('civ107score')||'{}') }catch(e){}
+const save = () => { try{ localStorage.setItem('civ107score', JSON.stringify(score)) }catch(e){} };
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = (v) => { const a = Math.abs(v); const d = a>=1000?1:a>=100?2:a>=1?3:a>=0.01?4:6; return Number(v.toFixed(d)).toLocaleString('pt-BR',{maximumFractionDigits:d}); };
+const parse = s => { s = String(s).trim().replace(/\s/g,''); if(!s) return null; if(/,/.test(s)) s = s.replace(/\./g,'').replace(',','.'); s = s.replace(/[x×]10\^?\(?(-?\d+)\)?/i,'e$1'); const v = Number(s); return isFinite(v) ? v : NaN; };
+const math = el => { if (window.renderMathInElement) renderMathInElement(el,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false}); };
+
+let ORDER=null;
+function bank(){ if (S.prova==='G'){ const all=['P1','P2','P3'].flatMap(p => (D[p]?.q||[]).map(q => ({...q, prova:p}))); if(!ORDER||ORDER.length!==all.length){ ORDER=all.map((_,i)=>i); for(let i=ORDER.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ORDER[i],ORDER[j]]=[ORDER[j],ORDER[i]];} } return ORDER.map(i=>all[i]); } return (D[S.prova]?.q||[]).map(q=>({...q,prova:S.prova})); }
+function list(){ const b = bank(); return S.topic==='all' ? b : b.filter(q => q.topic===S.topic); }
+
+function renderProvas(){
+  $('provas').innerHTML = PROVAS.map(([k,l]) => { const n = k==='G' ? ['P1','P2','P3'].reduce((a,p)=>a+(D[p]?.q.length||0),0) : (D[k]?.q.length||0);
+    return `<button data-p="${k}" aria-pressed="${S.prova===k}" ${n?'':'disabled'}>${l}<small>${n?n+' questões':'em breve'}</small></button>`; }).join('');
+  $('provas').querySelectorAll('button').forEach(b => b.onclick = () => { S.prova=b.dataset.p; if(S.prova==='G') ORDER=null; S.topic='all'; S.idx=0; S.stage='q'; S.hint=false; S.ans={}; render(); });
+}
+function renderScore(){ const b = bank(); const done = b.filter(q => q.id in score); const ok = done.filter(q => score[q.id]).length;
+  $('score').innerHTML = b.length ? `Acertos: <b>${ok}</b> de ${done.length} feitas · ${b.length} no total` : ''; }
+
+/* ---------- figuras ---------- */
+const STK = 'stroke="currentColor" fill="none" stroke-width="2"';
+const ARW = '<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#c8371e"/></marker></defs>';
+function dimV(x,y1,y2,t){return `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="currentColor" stroke-width="1" opacity=".6"/><text x="${x+6}" y="${(y1+y2)/2+5}" font-size="13" fill="currentColor">${t}</text>`}
+function dimH(y,x1,x2,t){return `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="currentColor" stroke-width="1" opacity=".6"/><text x="${(x1+x2)/2}" y="${y+16}" font-size="13" fill="currentColor" text-anchor="middle">${t}</text>`}
+const FILL = 'fill="#c8371e" fill-opacity=".14" stroke="currentColor" stroke-width="2"';
+function section(f){
+  const W=300,H=220; let sc, body='';
+  if(f.t==='rect'||f.t==='ecc'){ const b=f.t==='ecc'?f.bx:f.b, h=f.t==='ecc'?f.by:f.h; sc=Math.min(180/b,150/h); const w=b*sc,hh=h*sc,x=(W-w)/2-20,y=(H-hh)/2;
+    body=`<rect x="${x}" y="${y}" width="${w}" height="${hh}" ${FILL}/>`+dimH(y+hh+6,x,x+w,b+' mm')+dimV(x+w+10,y,y+hh,h+' mm');
+    if(f.t==='ecc'){ const cx=x+w/2, cy=y+hh/2, px=cx+f.e*sc; body+=`<circle cx="${cx}" cy="${cy}" r="3" fill="currentColor"/><circle cx="${px}" cy="${cy}" r="7" fill="#c8371e"/><text x="${px}" y="${cy-12}" font-size="13" fill="#c8371e" text-anchor="middle">P</text><text x="${x+w-4}" y="${y+16}" font-size="13" fill="currentColor" text-anchor="end">A</text><text x="${x+4}" y="${y+16}" font-size="13" fill="currentColor">B</text><text x="${(cx+px)/2}" y="${cy+20}" font-size="12" fill="currentColor" text-anchor="middle">e=${f.e}</text>`;}
+    else body+=`<line x1="${x-10}" y1="${y+hh/2}" x2="${x+w+4}" y2="${y+hh/2}" stroke="currentColor" stroke-dasharray="5 4" opacity=".5"/><text x="${x-14}" y="${y+hh/2+4}" font-size="12" fill="currentColor" text-anchor="end">LN</text>`;
+  } else if(f.t==='hollow'){ sc=Math.min(170/f.B,170/f.H); const w=f.B*sc,hh=f.H*sc,x=(W-w)/2-20,y=(H-hh)/2, wi=f.bi*sc, hi=f.hi*sc, xi=x+(w-wi)/2, yi=y+(hh-hi)/2;
+    body=`<path d="M${x},${y}h${w}v${hh}h${-w}z M${xi},${yi}v${hi}h${wi}v${-hi}z" fill-rule="evenodd" ${FILL}/>`+dimV(x+w+10,y,y+hh,f.H+' mm')+dimH(y+hh+6,x,x+w,f.B+' mm')+`<text x="${W/2-20}" y="${y+hh/2+5}" font-size="12" fill="currentColor" text-anchor="middle">${f.bi}×${f.hi}</text><circle cx="${xi+wi/2}" cy="${yi}" r="4" fill="#c8371e"/><text x="${xi+wi/2+8}" y="${yi-6}" font-size="13" fill="#c8371e">A</text><circle cx="${x}" cy="${y+hh}" r="4" fill="#c8371e"/><text x="${x-14}" y="${y+hh+4}" font-size="13" fill="#c8371e">B</text>`;
+  } else if(f.t==='T'||f.t==='I'){ const Ht=f.t==='T'?f.tf+f.hw:2*f.tf+f.hw; sc=Math.min(170/f.bf,170/Ht); const bf=f.bf*sc,tf=f.tf*sc,tw=f.tw*sc,hw=f.hw*sc,x=(W-bf)/2-20,y=(H-Ht*sc)/2, xw=x+(bf-tw)/2;
+    let p=`<rect x="${x}" y="${y}" width="${bf}" height="${tf}" ${FILL}/><rect x="${xw}" y="${y+tf}" width="${tw}" height="${hw}" ${FILL}/>`;
+    if(f.t==='I') p+=`<rect x="${x}" y="${y+tf+hw}" width="${bf}" height="${tf}" ${FILL}/><circle cx="${x+bf/2}" cy="${y+tf/2}" r="3" fill="currentColor"/><circle cx="${x+bf/2}" cy="${y+tf+hw+tf/2}" r="3" fill="currentColor"/>`;
+    body=p+dimV(x+bf+10,y,y+Ht*sc,Ht+' mm')+dimH(y-22,x,x+bf,f.bf+'×'+f.tf)+`<text x="${xw+tw+6}" y="${y+tf+hw/2}" font-size="12" fill="currentColor">${f.tw}×${f.hw}</text>`;
+  }
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Seção transversal">${body}</svg>`;
+}
+function beam(k){
+  const W=340,H=170,x0=50,x1=290,y=90; let s=`<rect x="${x0}" y="${y-8}" width="${x1-x0}" height="16" ${FILL}/>`;
+  const fix = x => `<line x1="${x}" y1="${y-34}" x2="${x}" y2="${y+34}" stroke="currentColor" stroke-width="4"/>`+[...Array(6)].map((_,i)=>`<line x1="${x}" y1="${y-30+i*12}" x2="${x-10}" y2="${y-22+i*12}" stroke="currentColor"/>`).join('');
+  const pin = x => `<path d="M${x},${y+8}l-12,20h24z" ${STK}/>`, rol = x => `<path d="M${x},${y+8}l-12,18h24z" ${STK}/><circle cx="${x-6}" cy="${y+31}" r="4" ${STK}/><circle cx="${x+6}" cy="${y+31}" r="4" ${STK}/>`;
+  const P = (x,l='P') => `<line x1="${x}" y1="${y-60}" x2="${x}" y2="${y-11}" stroke="#c8371e" stroke-width="2.5" marker-end="url(#ar)"/><text x="${x+8}" y="${y-48}" font-size="14" fill="#c8371e">${l}</text>`;
+  const w = (a,b) => [...Array(9)].map((_,i)=>{const x=a+(b-a)*i/8;return `<line x1="${x}" y1="${y-40}" x2="${x}" y2="${y-11}" stroke="#c8371e" stroke-width="1.6" marker-end="url(#ar)"/>`}).join('')+`<line x1="${a}" y1="${y-40}" x2="${b}" y2="${y-40}" stroke="#c8371e" stroke-width="2"/><text x="${(a+b)/2}" y="${y-48}" font-size="14" fill="#c8371e" text-anchor="middle">w</text>`;
+  if(k.startsWith('cant')) s+=fix(x0);
+  if(k==='cant-P') s+=P(x1);
+  if(k==='cant-w') s+=w(x0+4,x1);
+  if(k==='cant-M') s+=`<path d="M${x1-10},${y-30} a24 24 0 1 1 22 30" stroke="#c8371e" stroke-width="2.5" fill="none" marker-end="url(#ar)"/><text x="${x1-26}" y="${y-38}" font-size="14" fill="#c8371e">M₀</text>`;
+  if(k==='cant-NV') s+=P(x1,'50 kN')+`<line x1="${x1+50}" y1="${y}" x2="${x1+4}" y2="${y}" stroke="#c8371e" stroke-width="2.5" marker-end="url(#ar)"/><text x="${x1+12}" y="${y+24}" font-size="13" fill="#c8371e">120 kN</text><circle cx="${x1-120}" cy="${y-4}" r="4" fill="currentColor"/><text x="${x1-116}" y="${y-14}" font-size="13" fill="currentColor">A</text>`+dimH(y+40,x1-120,x1,'0,5 m');
+  if(k==='simp-w'){ s+=pin(x0)+rol(x1)+w(x0,x1);} if(k==='simp-P'){ s+=pin(x0)+rol(x1)+P((x0+x1)/2);} if(k==='prop-w'){ s+=fix(x0)+rol(x1)+w(x0+4,x1); s+=`<text x="${x0+6}" y="${y+40}" font-size="13" fill="currentColor">A</text><text x="${x1-4}" y="${y+56}" font-size="13" fill="currentColor">B</text>`;}
+  if(k!=='cant-NV') s+=dimH(y+50,x0,x1,'L');
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Viga">${ARW}${s}</svg>`;
+}
+function elem(f){
+  const W=300,H=240,c=120,cy=120,a=44; const n=v=>v.toLocaleString('pt-BR');
+  let s=`<rect x="${c-a}" y="${cy-a}" width="${2*a}" height="${2*a}" ${FILL}/>`;
+  const ax=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#c8371e" stroke-width="2.5" marker-end="url(#ar)"/>`;
+  if(f.sx){ const t=f.sx>0; s+= t? ax(c+a+4,cy,c+a+40,cy)+ax(c-a-4,cy,c-a-40,cy) : ax(c+a+40,cy,c+a+6,cy)+ax(c-a-40,cy,c-a-6,cy); s+=`<text x="${c+a+44}" y="${cy+5}" font-size="13" fill="currentColor">σx=${n(f.sx)}</text>`; }
+  if(f.sy){ const t=f.sy>0; s+= t? ax(c,cy-a-4,c,cy-a-40)+ax(c,cy+a+4,c,cy+a+40) : ax(c,cy-a-40,c,cy-a-6)+ax(c,cy+a+40,c,cy+a+6); s+=`<text x="${c+8}" y="${cy-a-30}" font-size="13" fill="currentColor">σy=${n(f.sy)}</text>`; }
+  if(f.txy){ const p=f.txy>0, d=24; s+= p ? ax(c+a+10,cy+d,c+a+10,cy-d)+ax(c-a-10,cy-d,c-a-10,cy+d)+ax(c-d,cy-a-10,c+d,cy-a-10)+ax(c+d,cy+a+10,c-d,cy+a+10)
+                                          : ax(c+a+10,cy-d,c+a+10,cy+d)+ax(c-a-10,cy+d,c-a-10,cy-d)+ax(c+d,cy-a-10,c-d,cy-a-10)+ax(c-d,cy+a+10,c+d,cy+a+10);
+    s+=`<text x="${c+a+16}" y="${cy-a+4}" font-size="13" fill="currentColor">τxy=${n(f.txy)}</text>`; }
+  s+=`<text x="10" y="${H-10}" font-size="12" fill="currentColor" opacity=".7">MPa · tração +, τ+ para cima na face direita</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Elemento de tensão">${ARW}${s}</svg>`;
+}
+function shaft(f){ const W=320,H=150; let s=`<rect x="60" y="55" width="200" height="40" rx="6" ${FILL}/><ellipse cx="60" cy="75" rx="10" ry="20" ${FILL}/>`;
+  if(!f.solid) s+=`<ellipse cx="60" cy="75" rx="5" ry="10" fill="var(--panel)" stroke="currentColor"/>`;
+  s+=`<path d="M40,50 a12 26 0 1 0 0 50" stroke="#c8371e" stroke-width="2.5" fill="none" marker-end="url(#ar)"/><text x="16" y="44" font-size="14" fill="#c8371e">T</text>`+`<path d="M276,50 a12 26 0 1 1 0 50" stroke="#c8371e" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>`+dimH(112,60,260,'L')+`<text x="160" y="40" font-size="13" fill="currentColor" text-anchor="middle">${f.solid?'eixo maciço':'eixo vazado'}</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Eixo">${ARW}${s}</svg>`; }
+function pulleys(){ const s=`<rect x="140" y="30" width="20" height="70" ${FILL}/><rect x="133" y="100" width="34" height="70" ${FILL}/><ellipse cx="150" cy="30" rx="50" ry="10" ${FILL}/><ellipse cx="150" cy="100" rx="60" ry="12" ${FILL}/><line x1="100" y1="172" x2="200" y2="172" stroke="currentColor" stroke-width="4"/><text x="208" y="34" font-size="13" fill="currentColor">A  T_A = 300 N·m</text><text x="216" y="104" font-size="13" fill="currentColor">B  T_B = 500 N·m</text><text x="208" y="176" font-size="13" fill="currentColor">C (engaste)</text><text x="96" y="70" font-size="12" fill="currentColor" text-anchor="end">d = 30</text><text x="128" y="140" font-size="12" fill="currentColor" text-anchor="end">d = 46</text>`;
+  return `<svg viewBox="0 0 340 190" role="img" aria-label="Eixo com polias">${s}</svg>`; }
+function col(f){ let s=`<rect x="140" y="40" width="20" height="150" ${FILL}/><line x1="150" y1="0" x2="150" y2="34" stroke="#c8371e" stroke-width="2.5" marker-end="url(#ar)"/><text x="160" y="18" font-size="14" fill="#c8371e">P</text>`;
+  if(f.k==='fixed-free') s+=`<line x1="110" y1="192" x2="190" y2="192" stroke="currentColor" stroke-width="4"/><path d="M150,40 Q190,115 150,190" stroke="currentColor" stroke-dasharray="5 4" fill="none" opacity=".6"/><text x="200" y="120" font-size="13" fill="currentColor">Le = 2L</text>`;
+  else s+=`<path d="M150,190l-12,18h24z" ${STK}/><path d="M150,40l-12,-14h24z" ${STK}/><path d="M150,40 Q190,115 150,190" stroke="currentColor" stroke-dasharray="5 4" fill="none" opacity=".6"/><text x="200" y="120" font-size="13" fill="currentColor">Le = L</text>`;
+  return `<svg viewBox="0 0 320 215" role="img" aria-label="Coluna">${ARW}${s}</svg>`; }
+
+function gbeam(f){
+  const W=360,H=200,x0=40,x1=320,y=110,sx=x=>x0+(x1-x0)*x/f.L; let s=`<rect x="${x0}" y="${y-6}" width="${x1-x0}" height="12" ${FILL}/>`;
+  const R='#c8371e', T=(x,yy,t,a='middle')=>`<text x="${x}" y="${yy}" font-size="12.5" fill="currentColor" text-anchor="${a}">${t}</text>`;
+  const ticks=new Set([0,f.L]);
+  for(const [x,k,n] of f.sup){ const X=sx(x); ticks.add(x);
+    if(k==='fix'){ const d=x===0?-1:1; s+=`<line x1="${X}" y1="${y-30}" x2="${X}" y2="${y+30}" stroke="currentColor" stroke-width="4"/>`+[...Array(6)].map((_,i)=>`<line x1="${X}" y1="${y-26+i*11}" x2="${X+10*d}" y2="${y-18+i*11}" stroke="currentColor"/>`).join(''); s+=T(X+14*d,y+44,n,d<0?'end':'start'); }
+    else { s+=`<path d="M${X},${y+6}l-11,18h22z" ${STK}/>`; if(k==='rol') s+=`<line x1="${X-14}" y1="${y+29}" x2="${X+14}" y2="${y+29}" stroke="currentColor" stroke-width="2"/>`; s+=T(X,y+46,n); } }
+  for(const L of f.loads){ const k=L[0];
+    if(k==='P'){ const X=sx(L[1]); ticks.add(L[1]); s+=`<line x1="${X}" y1="${y-62}" x2="${X}" y2="${y-8}" stroke="${R}" stroke-width="2.5" marker-end="url(#ar)"/>`+`<text x="${X}" y="${y-68}" font-size="12.5" fill="${R}" text-anchor="middle">${L[2]}</text>`; }
+    if(k==='Pa'){ const X=sx(L[1]), a=L[3]*Math.PI/180, l=52; ticks.add(L[1]); s+=`<line x1="${X-l*Math.cos(a)}" y1="${y-8-l*Math.sin(a)}" x2="${X}" y2="${y-8}" stroke="${R}" stroke-width="2.5" marker-end="url(#ar)"/><text x="${X-l*Math.cos(a)-4}" y="${y-14-l*Math.sin(a)}" font-size="12.5" fill="${R}" text-anchor="end">${L[2]} (${L[3]}°)</text>`; }
+    if(k==='w'||k==='tri'){ const a=sx(L[1]), b=sx(L[2]); ticks.add(L[1]); ticks.add(L[2]); const n=Math.max(4,Math.round((b-a)/22));
+      s+=[...Array(n+1)].map((_,i)=>{const X=a+(b-a)*i/n, hgt=k==='w'?34:Math.max(4,34*i/n); return hgt>6?`<line x1="${X}" y1="${y-8-hgt}" x2="${X}" y2="${y-9}" stroke="${R}" stroke-width="1.5" marker-end="url(#ar)"/>`:'';}).join('');
+      s+= k==='w'? `<line x1="${a}" y1="${y-42}" x2="${b}" y2="${y-42}" stroke="${R}" stroke-width="2"/>` : `<line x1="${a}" y1="${y-8}" x2="${b}" y2="${y-42}" stroke="${R}" stroke-width="2"/>`;
+      s+=`<text x="${(a+b)/2}" y="${y-50}" font-size="12.5" fill="${R}" text-anchor="middle">${L[3]}</text>`; }
+    if(k==='M'){ const X=sx(L[1]); ticks.add(L[1]); const ccw=L[3]>0; s+= `<path d="M${X+(ccw?16:-16)},${y+14} A20 20 0 1 ${ccw?0:1} ${X+(ccw?-16:16)},${y-14}" stroke="${R}" stroke-width="2.5" fill="none" marker-end="url(#ar)"/><text x="${X}" y="${y-30}" font-size="12.5" fill="${R}" text-anchor="middle">${L[2]} ${ccw?'↺':'↻'}</text>`; } }
+  const tk=[...ticks].sort((a,b)=>a-b); s+=tk.map(x=>`<line x1="${sx(x)}" y1="${y+58}" x2="${sx(x)}" y2="${y+66}" stroke="currentColor" opacity=".6"/>`).join('')+`<line x1="${x0}" y1="${y+62}" x2="${x1}" y2="${y+62}" stroke="currentColor" opacity=".6"/>`;
+  for(let i=1;i<tk.length;i++){ const d=tk[i]-tk[i-1]; if(d>0) s+=T((sx(tk[i])+sx(tk[i-1]))/2,y+80,(Math.round(d*100)/100).toLocaleString('pt-BR')+' m'); }
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Viga">${ARW}${s}</svg>`;
+}
+function trussF(f){
+  const P=Object.values(f.nodes), xs=P.map(p=>p[0]), ys=P.map(p=>p[1]); const mx=Math.min(...xs), Mx=Math.max(...xs), my=Math.min(...ys), My=Math.max(...ys);
+  const sc=Math.min(250/((Mx-mx)||1),130/((My-my)||1)), W=360,H=270, ox=(W-(Mx-mx)*sc)/2, oy=64+(130-(My-my)*sc)/2;
+  const X=n=>ox+(f.nodes[n][0]-mx)*sc, Y=n=>oy+(My-f.nodes[n][1])*sc; let s='';
+  s+=f.mem.map(([a,b])=>`<line x1="${X(a)}" y1="${Y(a)}" x2="${X(b)}" y2="${Y(b)}" stroke="currentColor" stroke-width="3"/>`).join('');
+  for(const [n,k] of Object.entries(f.sup)){ s+=`<path d="M${X(n)},${Y(n)+6}l-11,18h22z" ${STK}/>`; if(k==='rol') s+=`<line x1="${X(n)-14}" y1="${Y(n)+29}" x2="${X(n)+14}" y2="${Y(n)+29}" stroke="currentColor" stroke-width="2"/>`; }
+  s+=Object.keys(f.nodes).map(n=>`<circle cx="${X(n)}" cy="${Y(n)}" r="5" fill="var(--panel)" stroke="currentColor" stroke-width="2"/><text x="${X(n)+8}" y="${Y(n)-8}" font-size="12.5" fill="currentColor">${n}</text>`).join('');
+  for(const [n,dx,dy,l] of f.loads){ const x=X(n), y=Y(n); if(dy<0 && f.nodes[n][1]===my){ s+=`<line x1="${x}" y1="${y+8}" x2="${x}" y2="${y+44}" stroke="#c8371e" stroke-width="2.5" marker-end="url(#ar)"/><text x="${x}" y="${y+60}" font-size="12.5" fill="#c8371e" text-anchor="middle">${l}</text>`; continue; } s+=`<line x1="${x-dx*44}" y1="${y+dy*44}" x2="${x-dx*8}" y2="${y+dy*8}" stroke="#c8371e" stroke-width="2.5" marker-end="url(#ar)"/><text x="${x-dx*48}" y="${y+dy*48-4}" font-size="12.5" fill="#c8371e" text-anchor="middle">${l}</text>`; }
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Treliça">${ARW}${s}</svg>`;
+}
+function barF(f){ const W=360,H=150,x0=40,x1=320,y=72,n=f.segs.length,w=(x1-x0)/n; let s=`<line x1="${x0}" y1="${y-40}" x2="${x0}" y2="${y+40}" stroke="currentColor" stroke-width="4"/>`;
+  if(f.fixed2) s+=`<line x1="${x1}" y1="${y-40}" x2="${x1}" y2="${y+40}" stroke="currentColor" stroke-width="4"/>`;
+  f.segs.forEach(([nm,sp],i)=>{ const h=i%2?34:22; s+=`<rect x="${x0+i*w}" y="${y-h/2}" width="${w}" height="${h}" ${FILL}/><text x="${x0+i*w+w/2}" y="${y-h/2-8}" font-size="13" fill="currentColor" text-anchor="middle">${nm}</text><text x="${x0+i*w+w/2}" y="${y+h/2+18}" font-size="12.5" fill="currentColor" text-anchor="middle">${sp}</text>`; });
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Barra">${s}</svg>`; }
+function pinF(){ const s=`<rect x="60" y="40" width="140" height="16" ${FILL}/><rect x="60" y="104" width="140" height="16" ${FILL}/><rect x="150" y="66" width="150" height="28" ${FILL}/><rect x="168" y="30" width="14" height="100" fill="#c8371e" fill-opacity=".5" stroke="currentColor" stroke-width="2"/><text x="186" y="26" font-size="12.5" fill="currentColor">pino d = 12</text><text x="306" y="84" font-size="12.5" fill="currentColor">P</text><text x="40" y="84" font-size="12.5" fill="currentColor">P</text><text x="240" y="112" font-size="12.5" fill="currentColor">t = 15</text>`;
+  return `<svg viewBox="0 0 340 150" role="img" aria-label="Ligação com pino">${s}</svg>`; }
+function fig(f){ if(!f) return ''; const t=f.t; let s='';
+  if(['rect','hollow','T','I','ecc'].includes(t)) s=section(f); else if(t==='beam') s=beam(f.kind); else if(t==='elem') s=elem(f); else if(t==='shaft') s=shaft(f); else if(t==='pulleys') s=pulleys(); else if(t==='col') s=col(f); else if(t==='gbeam') s=gbeam(f); else if(t==='truss') s=trussF(f); else if(t==='bar') s=barF(f); else if(t==='pin') s=pinF();
+  return s ? `<div class="figbox">${s}</div>` : ''; }
+
+/* ---------- praticar ---------- */
+function chips(){ const b = bank(); const ts = [...new Set(b.map(q=>q.topic))];
+  return `<div class="chips" role="group" aria-label="Assunto"><button data-t="all" aria-pressed="${S.topic==='all'}">Todos (${b.length})</button>${ts.map(t=>`<button data-t="${t}" aria-pressed="${S.topic===t}">${TOP[t]||t} (${b.filter(q=>q.topic===t).length})</button>`).join('')}</div>`; }
+function check(q){ return q.parts.map((p,i) => { const u = parse(S.ans[q.id+'_'+i]); const ok = u!==null && !isNaN(u) && Math.abs(u-p.v) <= p.tol*Math.abs(p.v) + 1e-6; return {u, ok}; }); }
+function practice(){
+  const L = list(); if(!L.length) return `<div class="card empty">Ainda não há questões aqui.</div>`;
+  S.idx = Math.max(0, Math.min(S.idx, L.length-1)); const q = L[S.idx];
+  const head = `<div class="qhead"><h2>${esc(q.title)}</h2><span class="tag">${S.prova==='G'?q.prova+' · ':''}${TOP[q.topic]||q.topic} · ${q.id}</span></div>`;
+  const nav = `<div class="nav"><button class="btn" id="prev" ${S.idx?'':'disabled'}>← Anterior</button><span class="pos">Questão ${S.idx+1} de ${L.length}</span><button class="btn" id="next" ${S.idx<L.length-1?'':'disabled'}>Próxima →</button></div>`;
+  const hints = `<div class="hint"><h3>Dica: fórmulas que você vai usar</h3><ul>${q.hint.map(h=>`<li>${h}</li>`).join('')}</ul></div>`;
+  if(S.stage==='q'){
+    const parts = q.parts.map((p,i)=>`<div class="part"><label for="a${i}">${esc(p.lab)}</label><input id="a${i}" inputmode="decimal" autocomplete="off" placeholder="seu resultado" value="${esc(S.ans[q.id+'_'+i]||'')}"><span class="u">${esc(p.unit)}</span></div>`).join('');
+    return `<div class="card">${head}<div class="qbody"><div><div class="enun">${q.text}</div><div class="parts">${parts}</div></div>${fig(q.fig)}</div>
+      ${S.hint?hints:''}<div class="acts"><button class="btn" id="hintB">${S.hint?'Esconder dica':'Ver dica de fórmulas'}</button><button class="btn pri" id="go">Conferir e ver resolução →</button></div>${nav}</div>`;
+  }
+  const r = check(q); const all = r.every(x=>x.ok), none = r.every(x=>x.u===null);
+  const rows = q.parts.map((p,i)=>`<tr><td>${esc(p.lab)}</td><td>${r[i].u===null?'—':isNaN(r[i].u)?'inválido':fmt(r[i].u)}</td><td>${fmt(p.v)} ${esc(p.unit)}</td><td class="${r[i].ok?'ok':'bad'}">${r[i].ok?'✓ certo':r[i].u===null?'em branco':'✗'}</td></tr>`).join('');
+  return `<div class="card">${head}<div class="res">
+    <div class="verdict ${all?'ok':'bad'}">${all?'Tudo certo! Confira se o caminho também bateu.':none?'Você não respondeu: veja a resolução e tente a próxima sem olhar.':'Alguns itens não bateram (tolerância de 2%). Compare passo a passo abaixo.'}</div>
+    <div class="scroll"><table class="vt"><thead><tr><th>Item</th><th>Você</th><th>Resposta</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
+    <div><h3>Enunciado</h3><div class="enun" style="font-size:15px">${q.text}</div></div>
+    <div class="hint" style="margin:0"><h3>Fórmulas usadas</h3><ul>${q.hint.map(h=>`<li>${h}</li>`).join('')}</ul></div>
+    <div><h3>Resolução passo a passo</h3><ol class="steps">${q.steps.map(s=>`<li>${s}</li>`).join('')}</ol></div>
+    <div class="interp"><h3>Como interpretar</h3>${q.interp}</div></div>
+    <div class="acts"><button class="btn" id="again">Refazer esta</button></div>${nav}</div>`;
+}
+
+/* ---------- teoria ---------- */
+function theory(){
+  const ps = S.prova==='G' ? ['P1','P2','P3'] : [S.prova]; const T = ps.flatMap(p => D[p]?.th||[]);
+  if(!T.length) return `<div class="card empty">Teoria ainda não disponível para esta prova.</div>`;
+  return `<nav class="toc">${T.map((t,i)=>`<a href="#t${i}">${esc(t.title)}</a>`).join('')}</nav><div class="th">${T.map((t,i)=>`<section class="card" id="t${i}"><h2>${esc(t.title)}</h2><p class="intro">${t.intro}</p>
+   <div class="fl">${t.f.map(([m,d])=>`<div class="fr"><div class="m">\\[${m}\\]</div><div class="d">${d}</div></div>`).join('')}</div>
+   <div class="cols"><div><h3>Como interpretar</h3><ul>${t.interp.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="trap"><h3>Pegadinhas comuns</h3><ul>${t.traps.map(x=>`<li>${x}</li>`).join('')}</ul></div></div></section>`).join('')}</div>`;
+}
+
+function render(){
+  renderProvas(); renderScore();
+  $('mPr').setAttribute('aria-pressed', S.mode==='pr'); $('mTh').setAttribute('aria-pressed', S.mode==='th');
+  const v = $('view'); v.innerHTML = S.mode==='pr' ? chips()+practice() : theory(); math(v);
+  v.querySelectorAll('.chips button').forEach(b => b.onclick = () => { S.topic=b.dataset.t; S.idx=0; S.stage='q'; S.hint=false; render(); });
+  const L = list(), q = L[S.idx];
+  v.querySelectorAll('.part input').forEach((inp,i) => { inp.oninput = () => { S.ans[q.id+'_'+i] = inp.value; }; inp.onkeydown = e => { if(e.key==='Enter') $('go')?.click(); }; });
+  const on = (id,fn) => { const e=$(id); if(e) e.onclick=fn; };
+  on('hintB', () => { S.hint=!S.hint; render(); });
+  on('go', () => { const r = check(q); if(r.some(x=>x.u!==null)) { score[q.id] = r.every(x=>x.ok); save(); } S.stage='res'; render(); window.scrollTo({top:0,behavior:'smooth'}); });
+  on('again', () => { q.parts.forEach((_,i)=>delete S.ans[q.id+'_'+i]); S.stage='q'; S.hint=false; render(); });
+  on('prev', () => { S.idx--; S.stage='q'; S.hint=false; render(); });
+  on('next', () => { S.idx++; S.stage='q'; S.hint=false; render(); });
+}
+$('mPr').onclick = () => { S.mode='pr'; render(); };
+$('mTh').onclick = () => { S.mode='th'; render(); };
+document.addEventListener('keydown', e => { if(S.mode!=='pr' || e.target.tagName==='INPUT') return; if(e.key==='ArrowRight') $('next')?.click(); if(e.key==='ArrowLeft') $('prev')?.click(); });
+render();
+if(!window.renderMathInElement) window.addEventListener('load', render);
+}
+</script>
+</body>
+</html>
