@@ -9,7 +9,8 @@ de **teoria e formulário** por assunto.
 
 | Matéria | Pasta | Conteúdo |
 |---|---|---|
-| CIV107 Resistência dos Materiais | `resistencia-dos-materiais/` | P1, P2, P3 e modo Geral |
+| CIV107 Resistência dos Materiais | `resistencia-dos-materiais/` | P1, P2, P3 e modo Geral (58 questões) |
+| CAT169 Acionamentos Elétricos | `acionamentos-eletricos/` | P1 (eletrônica de potência), P2 (motores CC), P3 (inversores e MIT) e Geral (23 questões) |
 
 ## Como as questões são geradas
 
@@ -17,6 +18,10 @@ As respostas são calculadas em Python (`gen_*.py`), que salva os bancos em JSON
 `theory_*.py` gera a teoria. `build.py` junta tudo no `template.html` e escreve o `index.html`.
 
 ```bash
+# Acionamentos
+cd acionamentos-eletricos && python3 gen_acion.py && python3 theory_acion.py && python3 build.py && cd ..
+
+# Resistência
 cd resistencia-dos-materiais
 python3 gen_p12.py   # também gera p3.json
 python3 theory_p3.py && python3 theory_p12.py

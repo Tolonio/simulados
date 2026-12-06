@@ -66,6 +66,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 .qhead .tag{font-size:13px;color:var(--mute)}
 .qbody{padding:18px 20px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px}
 @media(max-width:700px){.qbody{grid-template-columns:minmax(0,1fr)}}
+.qbody.one{grid-template-columns:minmax(0,1fr)}.qbody.one .parts{max-width:620px}
 .enun{font-size:17px}
 .figbox{background:light-dark(#f4f2ee,#1b1916);border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;align-items:center;justify-content:center;min-height:160px}
 .figbox svg{width:100%;height:auto;max-height:240px}
@@ -260,7 +261,7 @@ function practice(){
   const hints = `<div class="hint"><h3>Dica: fórmulas que você vai usar</h3><ul>${q.hint.map(h=>`<li>${h}</li>`).join('')}</ul></div>`;
   if(S.stage==='q'){
     const parts = q.parts.map((p,i)=>`<div class="part"><label for="a${i}">${esc(p.lab)}</label><input id="a${i}" inputmode="decimal" autocomplete="off" placeholder="seu resultado" value="${esc(S.ans[q.id+'_'+i]||'')}"><span class="u">${esc(p.unit)}</span></div>`).join('');
-    return `<div class="card">${head}<div class="qbody"><div><div class="enun">${q.text}</div><div class="parts">${parts}</div></div>${fig(q.fig)}</div>
+    return `<div class="card">${head}<div class="qbody${q.fig?'':' one'}"><div><div class="enun">${q.text}</div><div class="parts">${parts}</div></div>${fig(q.fig)}</div>
       ${S.hint?hints:''}<div class="acts"><button class="btn" id="hintB">${S.hint?'Esconder dica':'Ver dica de fórmulas'}</button><button class="btn pri" id="go">Conferir e ver resolução →</button></div>${nav}</div>`;
   }
   const r = check(q); const all = r.every(x=>x.ok), none = r.every(x=>x.u===null);
