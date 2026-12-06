@@ -27,3 +27,15 @@ python3 gen_p12.py   # também gera p3.json
 python3 theory_p3.py && python3 theory_p12.py
 python3 build.py
 ```
+
+## Executável para Windows
+
+`launcher/` gera o `Simulados UFOP.exe`, que embute os dois simulados e um menu inicial.
+Ao abrir, ele copia as páginas para `%LOCALAPPDATA%\SimuladosUFOP` e abre o menu no navegador padrão.
+
+```bash
+cd launcher
+mkdir -p web && cp ../resistencia-dos-materiais/index.html web/resistencia.html \
+  && cp ../acionamentos-eletricos/index.html web/acionamentos.html && cp menu.html web/index.html
+GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-H windowsgui -s -w" -o "Simulados UFOP.exe" .
+```
