@@ -1,0 +1,94 @@
+{
+"RT1": {
+"k": "X",
+"t": ""
+},
+"RT2": {
+"k": "X",
+"t": ""
+},
+"RT3": {
+"k": "L",
+"t": "Prova antiga P1 (versão A), questão 1"
+},
+"RT4": {
+"k": "A",
+"t": "Prova antiga P1 (versão B), questão 1"
+},
+"RT5": {
+"k": "L",
+"t": "Prova antiga P1 (versão B), questão 2a"
+},
+"RT6": {
+"k": "A",
+"t": "Prova antiga P1 (versão A), questão 2a"
+},
+"CC1": {
+"k": "L",
+"t": "Prova antiga P1 (versão B), questão 2c–e"
+},
+"CC2": {
+"k": "L",
+"t": "Prova antiga P1 (versão A), questão 2b"
+},
+"CC3": {
+"k": "A",
+"t": "Prova antiga P1 (versão B), questão 3"
+},
+"CH1": {
+"k": "X",
+"t": ""
+},
+"MC1": {
+"k": "A",
+"t": "Prova antiga P2 (versão A), questão 1"
+},
+"MC2": {
+"k": "A",
+"t": "Prova antiga P2 (versão A), questão 2"
+},
+"MC3": {
+"k": "A",
+"t": "Prova antiga P2 (versão A), questão 3"
+},
+"MC4": {
+"k": "A",
+"t": "Prova antiga P2 (versão B), questão 2"
+},
+"MC5": {
+"k": "A",
+"t": "Prova antiga P2 (versão B), questão 3"
+},
+"MC6": {
+"k": "X",
+"t": ""
+},
+"IN1": {
+"k": "A",
+"t": "Prova antiga P3, questão 1"
+},
+"IN2": {
+"k": "X",
+"t": ""
+},
+"IN3": {
+"k": "X",
+"t": ""
+},
+"MI1": {
+"k": "X",
+"t": ""
+},
+"MI2": {
+"k": "A",
+"t": "Prova antiga P3, questão 2"
+},
+"MI3": {
+"k": "A",
+"t": "Prova antiga P3, questão 2"
+},
+"MI4": {
+"k": "L",
+"t": "exemplo dos slides de motor de indução"
+}
+}

@@ -92,6 +92,11 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 .qhead{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:16px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .qhead h2{margin:0;font-size:21px;line-height:1.2}
 .qhead .tag{font-size:13px;color:var(--mute)}
+.srcw{flex-basis:100%}
+.src{display:inline-flex;align-items:center;gap:6px;font-size:13px;border-radius:99px;padding:3px 10px;border:1px solid var(--line);color:var(--mute);background:var(--bg)}
+.src b{font-weight:700;color:var(--ink)}
+.src.L{border-color:var(--acc);background:var(--acc2)}
+.src.A{border-style:dashed;border-color:var(--acc)}
 .qbody{padding:18px 20px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px}
 @media(max-width:700px){.qbody{grid-template-columns:minmax(0,1fr)}}
 .qbody.one{grid-template-columns:minmax(0,1fr)}.qbody.one .parts{max-width:620px}
@@ -178,6 +183,7 @@ const parse = s => { s = String(s).trim().replace(/\s/g,''); if(!s) return null;
 const math = el => { if (window.renderMathInElement) renderMathInElement(el,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false}); };
 
 let ORDER=null;
+const srcTag = q => { const s=q.src; if(!s) return ''; const lab = s.k==='L' ? 'Origem' : s.k==='A' ? 'Adaptada de' : 'Extra'; return `<div class="srcw"><span class="src ${s.k}" title="${s.k==='L'?'Mesmos dados do material da disciplina':s.k==='A'?'Mesmo problema do material, com números ou geometria trocados':'Criada para treinar o conteúdo'}"><b>${lab}</b>${s.t?(s.k==='X'?' · ':' ')+esc(s.t):''}</span></div>`; };
 function bank(){ if (S.prova==='G'){ const all=PK.flatMap(p => (D[p]?.q||[]).map(q => ({...q, prova:p}))); if(!ORDER||ORDER.length!==all.length){ ORDER=all.map((_,i)=>i); for(let i=ORDER.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ORDER[i],ORDER[j]]=[ORDER[j],ORDER[i]];} } return ORDER.map(i=>all[i]); } return (D[S.prova]?.q||[]).map(q=>({...q,prova:S.prova})); }
 function list(){ const b = bank(); return S.topic==='all' ? b : b.filter(q => q.topic===S.topic); }
 
@@ -294,7 +300,7 @@ function check(q){ return q.parts.map((p,i) => { if(p.mc){ const a=S.ans[q.id+'_
 function practice(){
   const L = list(); if(!L.length) return `<div class="card empty">Ainda não há questões aqui.</div>`;
   S.idx = Math.max(0, Math.min(S.idx, L.length-1)); const q = L[S.idx];
-  const head = `<div class="qhead"><h2>${esc(q.title)}</h2><span class="tag">${S.prova==='G'?q.prova+' · ':''}${TOP[q.topic]||q.topic} · ${q.id}</span></div>`;
+  const head = `<div class="qhead"><h2>${esc(q.title)}</h2><span class="tag">${S.prova==='G'?q.prova+' · ':''}${TOP[q.topic]||q.topic} · ${q.id}</span>${srcTag(q)}</div>`;
   const nav = `<div class="nav"><button class="btn" id="prev" ${S.idx?'':'disabled'}>← Anterior</button><span class="pos">Questão ${S.idx+1} de ${L.length}</span><button class="btn" id="next" ${S.idx<L.length-1?'':'disabled'}>Próxima →</button></div>`;
   const hints = `<div class="hint"><h3>Dica: fórmulas que você vai usar</h3><ul>${q.hint.map(h=>`<li>${h}</li>`).join('')}</ul></div>`;
   if(S.stage==='q'){

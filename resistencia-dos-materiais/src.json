@@ -1,0 +1,234 @@
+{
+"RE1": {
+"k": "A",
+"t": "Lista P1 (1) Reações, item a"
+},
+"RE2": {
+"k": "L",
+"t": "Lista P1 (1) Reações, item b"
+},
+"RE3": {
+"k": "A",
+"t": "Lista P1 (1) Reações, item c"
+},
+"RE4": {
+"k": "A",
+"t": "Lista P1 (1) Reações, item d"
+},
+"RE5": {
+"k": "X",
+"t": "carga triangular, como no item f da Lista P1 (1)"
+},
+"VG1": {
+"k": "X",
+"t": ""
+},
+"VG2": {
+"k": "X",
+"t": ""
+},
+"VG3": {
+"k": "L",
+"t": "Lista P1 (2) Vigas, item d"
+},
+"VG4": {
+"k": "A",
+"t": "Lista P1 (2) Vigas, item a"
+},
+"VG5": {
+"k": "X",
+"t": ""
+},
+"TR1": {
+"k": "X",
+"t": "método dos nós, como na Lista P1 (3), ex. 1"
+},
+"TR2": {
+"k": "A",
+"t": "Lista P1 (3) Treliças, ex. 1, treliça 3"
+},
+"TR3": {
+"k": "X",
+"t": "método das seções, como na Lista P1 (3), ex. 2"
+},
+"TR4": {
+"k": "X",
+"t": ""
+},
+"AX1": {
+"k": "A",
+"t": "Lista P2, ex. 1"
+},
+"AX2": {
+"k": "A",
+"t": "Lista P2, ex. 2"
+},
+"AX3": {
+"k": "X",
+"t": ""
+},
+"CI1": {
+"k": "A",
+"t": "Lista P2, ex. 4"
+},
+"CI2": {
+"k": "X",
+"t": ""
+},
+"CI3": {
+"k": "X",
+"t": ""
+},
+"DE1": {
+"k": "A",
+"t": "Lista P2, ex. 7"
+},
+"DE2": {
+"k": "L",
+"t": "Lista P2, ex. 19"
+},
+"DE3": {
+"k": "L",
+"t": "Lista P2, ex. 11"
+},
+"TE1": {
+"k": "X",
+"t": ""
+},
+"TE2": {
+"k": "L",
+"t": "Lista P2, ex. 10"
+},
+"HI1": {
+"k": "X",
+"t": ""
+},
+"FL1": {
+"k": "X",
+"t": ""
+},
+"FL2": {
+"k": "L",
+"t": "Lista P3 (1), ex. 10"
+},
+"FL3": {
+"k": "A",
+"t": "Lista P3 (1), ex. 11"
+},
+"FL4": {
+"k": "A",
+"t": "Lista P3 (1), ex. 12"
+},
+"FL5": {
+"k": "X",
+"t": ""
+},
+"CV1": {
+"k": "X",
+"t": ""
+},
+"CV2": {
+"k": "A",
+"t": "Lista P3 (1), ex. 13"
+},
+"CV3": {
+"k": "A",
+"t": "Lista P3 (1), ex. 16"
+},
+"CV4": {
+"k": "A",
+"t": "Lista P3 (1), ex. 15"
+},
+"DF1": {
+"k": "L",
+"t": "Lista P3 (2), ex. 1 (com números)"
+},
+"DF2": {
+"k": "L",
+"t": "Lista P3 (2), ex. 2 (com números)"
+},
+"DF3": {
+"k": "L",
+"t": "exemplo dos Slides 7"
+},
+"DF4": {
+"k": "X",
+"t": ""
+},
+"DF5": {
+"k": "X",
+"t": ""
+},
+"DF6": {
+"k": "L",
+"t": "exemplo dos Slides 7"
+},
+"TO1": {
+"k": "A",
+"t": "Lista P3 (2), ex. 3"
+},
+"TO2": {
+"k": "A",
+"t": "Lista P3 (2), ex. 4"
+},
+"TO3": {
+"k": "L",
+"t": "exemplo dos Slides 7"
+},
+"TO4": {
+"k": "X",
+"t": ""
+},
+"TO5": {
+"k": "A",
+"t": "Lista P3 (2), ex. 5"
+},
+"TO6": {
+"k": "A",
+"t": "Lista P3 (2), ex. 7"
+},
+"TO7": {
+"k": "L",
+"t": "Lista P3 (2), ex. 8"
+},
+"FB1": {
+"k": "A",
+"t": "Lista P3 (2), ex. 9"
+},
+"FB2": {
+"k": "X",
+"t": ""
+},
+"FB3": {
+"k": "A",
+"t": "Lista P3 (2), ex. 11"
+},
+"FB4": {
+"k": "A",
+"t": "Lista P3 (2), ex. 10"
+},
+"FB5": {
+"k": "X",
+"t": ""
+},
+"ET1": {
+"k": "A",
+"t": "Lista P3 (2), ex. 12"
+},
+"ET2": {
+"k": "A",
+"t": "Lista P3 (2), ex. 14"
+},
+"ET3": {
+"k": "X",
+"t": ""
+},
+"ET4": {
+"k": "A",
+"t": "Lista P3 (2), ex. 16"
+},
+"ET5": {
+"k": "X",
+"t": ""
+}
+}

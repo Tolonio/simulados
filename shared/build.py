@@ -4,10 +4,14 @@ here = os.path.dirname(os.path.abspath(__file__))
 folder = sys.argv[1]
 meta = json.load(open(os.path.join(folder, 'meta.json')))
 D = {'meta': meta}
+sp = os.path.join(folder, 'src.json'); SRC = json.load(open(sp)) if os.path.exists(sp) else {}
 for k, _ in meta['provas']:
     q = os.path.join(folder, f'{k.lower()}.json'); th = os.path.join(folder, f'th_{k.lower()}.json'); wh = os.path.join(folder, f'why_{k.lower()}.json')
     if not os.path.exists(q): continue
-    D[k] = {'q': json.load(open(q)), 'th': json.load(open(th)) if os.path.exists(th) else []}
+    qs = json.load(open(q))
+    for x in qs:
+        if x['id'] in SRC: x['src'] = SRC[x['id']]
+    D[k] = {'q': qs, 'th': json.load(open(th)) if os.path.exists(th) else []}
     if os.path.exists(wh):
         why = json.load(open(wh))
         for t in D[k]['th']:
