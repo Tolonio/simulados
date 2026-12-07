@@ -31,16 +31,16 @@ for d in resistencia-dos-materiais acionamentos-eletricos teoria-de-controle-1 t
 
 ## Executável para Windows
 
-`launcher/` gera o `Simulados UFOP.exe` com os quatro simulados, um menu e os PDFs embutidos.
-Ao abrir, ele copia tudo para `%LOCALAPPDATA%\SimuladosUFOP` e abre o menu no navegador.
-Os PDFs (material das disciplinas) ficam em `launcher/pdf/` e não vão para o repositório.
+Arquitetura leve (funciona com dois cliques):
+
+- `launcher/lancador/` gera o **Simulados UFOP.exe** (~1,6 MB, não embute nada). Ele procura a pasta
+  `Simulados UFOP` ao lado dele e abre o `index.html` direto no Chrome (ou Edge/Firefox/Opera).
+- A pasta `Simulados UFOP` tem a tela inicial leve (`index.html`), uma página por matéria
+  (carregada só quando você clica) e `pdf/<matéria>/` com o material.
 
 ```bash
-cd launcher && rm -rf web && mkdir web
-cp ../resistencia-dos-materiais/index.html web/resistencia.html
-cp ../acionamentos-eletricos/index.html web/acionamentos.html
-cp ../teoria-de-controle-1/index.html web/teoria-1.html
-cp ../teoria-de-controle-2/index.html web/teoria-2.html
-cp menu.html web/index.html && cp -r pdf web/pdf
-GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-H windowsgui -s -w" -o "Simulados UFOP.exe" .
+cd launcher/lancador && GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-H windowsgui -s -w" -o "Simulados UFOP.exe" .
+# Pasta: Simulados UFOP/{index.html (menu.html), resistencia.html, acionamentos.html, teoria-1.html, teoria-2.html, pdf/}
 ```
+
+`launcher/main.go` é a versão antiga (tudo embutido num exe de 100 MB), mantida só como referência.
