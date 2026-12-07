@@ -54,35 +54,35 @@
      "title": "Guia: malha aberta, impedância e amp-op",
      "pages": "p. 3 · 7 · 9",
      "desc": "Base física: realimentação, impedâncias e o controlador em forma de circuito.",
-     "private": true
+     "public": true
     },
     {
      "file": "tc1/guia-de-estudo.pdf",
      "title": "Guia: Laplace, polos e estabilidade",
      "pages": "Laplace p. 11 · polos e transitório p. 17 · estabilidade e Routh p. 24",
      "desc": "Conteúdo da P1.",
-     "private": true
+     "public": true
     },
     {
      "file": "tc1/guia-de-estudo.pdf",
      "title": "Guia: erro, LGR e K",
      "pages": "erro p. 26 · LGR p. 28 · como achar K p. 32",
      "desc": "Erro em regime (P1) e lugar das raízes (P2).",
-     "private": true
+     "public": true
     },
     {
      "file": "tc1/guia-de-estudo.pdf",
      "title": "Guia: controladores e compensadores",
      "pages": "P, I, D, PID, Z-N p. 33 · avanço e atraso p. 41",
      "desc": "Conteúdo da P2.",
-     "private": true
+     "public": true
     },
     {
      "file": "tc1/guia-de-estudo.pdf",
      "title": "Guia: exercícios resolvidos e formulário",
      "pages": "resolvidos p. 59 · propostos p. 71 · formulário p. 72",
      "desc": "Seus exercícios conferidos (Routh, LGR, P, PID, avanço) e o formulário de bolso.",
-     "private": true
+     "public": true
     }
    ]
   }

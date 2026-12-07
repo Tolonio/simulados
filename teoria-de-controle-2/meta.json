@@ -52,7 +52,7 @@
      "title": "Seu guia: controle digital e transformada z",
      "pages": "p. 57",
      "desc": "Plano z, discretização com ZOH e PID no Arduino.",
-     "private": true
+     "public": true
     }
    ]
   },
@@ -70,7 +70,7 @@
      "title": "Seu guia: espaço de estados",
      "pages": "p. 55",
      "desc": "Da EDO para estados e alocação de polos.",
-     "private": true
+     "public": true
     }
    ]
   }
