@@ -1,6 +1,6 @@
 # Simulados UFOP
 
-**Site:** https://tolonio.github.io/simulados-ufop/
+**Site:** https://tolonio.github.io/simulados/
 
 Apps de questões para estudar as matérias de Engenharia de Controle e Automação (UFOP).
 Em cada questão você tenta o resultado, pode abrir a **dica de fórmulas** e, ao conferir,
