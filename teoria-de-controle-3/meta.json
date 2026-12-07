@@ -1,0 +1,162 @@
+{
+ "title": "CAT166 Simulado",
+ "h1": "Teoria de Controle III · Simulado",
+ "sub": "CAT166 · UFOP · resposta em frequência (Bode, Nyquist, margens, compensadores) e controle moderno (RGA, formas canônicas, alocação de polos, LQR)",
+ "acc": "#7c3aed",
+ "acc2": [
+  "#efe9fd",
+  "#2a1f45"
+ ],
+ "key": "cat166score",
+ "start": "P2",
+ "provas": [
+  [
+   "P1",
+   "P1"
+  ],
+  [
+   "P2",
+   "P2"
+  ]
+ ],
+ "top": {
+  "bode": "Bode",
+  "margens": "Margens de ganho e fase",
+  "nyquist": "Nyquist",
+  "compfreq": "Compensadores na frequência",
+  "mimo": "Matriz de transferência e RGA",
+  "canonicas": "Formas canônicas",
+  "contobs": "Controlabilidade e observabilidade",
+  "alocacao": "Alocação de polos e observador",
+  "lqr": "LQR"
+ },
+ "material": [
+  {
+   "group": "Geral",
+   "items": [
+    {
+     "file": "tc3/plano-de-ensino.pdf",
+     "title": "Plano de ensino CAT166",
+     "desc": "P1 (15/10): unidades 1 a 3, resposta em frequência. P2 (10/12): unidades 4 e 5, controle moderno. Exame especial 17/12.",
+     "private": true
+    },
+    {
+     "file": "tc3/aula-01-introducao-curso.pdf",
+     "title": "Aula 1: introdução ao curso",
+     "desc": "Ementa, avaliação e bibliografia.",
+     "private": true
+    },
+    {
+     "file": "tc3/introducao-sistemas-de-controle.pdf",
+     "title": "Introdução a sistemas de controle",
+     "desc": "Revisão de malha aberta/fechada, FT e resposta no tempo.",
+     "private": true
+    },
+    {
+     "file": "tc3/descricao-do-trabalho.pdf",
+     "title": "Descrição do trabalho",
+     "desc": "Enunciado do trabalho prático da disciplina.",
+     "private": true
+    }
+   ]
+  },
+  {
+   "group": "P1 · Resposta em frequência",
+   "note": "Referências: Ogata cap. 7, Nise cap. 10, Dorf cap. 8.",
+   "items": [
+    {
+     "file": "tc3/resposta-em-frequencia.pdf",
+     "title": "Introdução à resposta em frequência",
+     "desc": "Saída senoidal em regime, G(jω), módulo e fase.",
+     "private": true
+    },
+    {
+     "file": "tc3/bode-parte-1.pdf",
+     "title": "Diagrama de Bode (parte I)",
+     "desc": "Fatores básicos: ganho, integrador, 1ª ordem.",
+     "private": true
+    },
+    {
+     "file": "tc3/bode-completo.pdf",
+     "title": "Diagrama de Bode completo",
+     "desc": "Todos os fatores, 2ª ordem e ressonância, traçado assintótico.",
+     "private": true,
+     "pages": "fatores de 1ª ordem: p. 13"
+    },
+    {
+     "file": "tc3/resolucao-exercicio-1-bode.pdf",
+     "title": "Resolução do exercício 1 (Bode)",
+     "desc": "Ogata Ex. 7.20 resolvido passo a passo.",
+     "private": true
+    },
+    {
+     "file": "tc3/margem-ganho-fase.pdf",
+     "title": "Margem de ganho e de fase",
+     "desc": "Definições, leitura no Bode e relação com estabilidade.",
+     "private": true
+    },
+    {
+     "file": "tc3/nyquist.pdf",
+     "title": "Diagrama de Nyquist",
+     "desc": "Princípio do argumento, Z = N + P, margens no plano polar.",
+     "private": true
+    },
+    {
+     "file": "tc3/compensadores-frequencia.pdf",
+     "title": "Compensadores na frequência",
+     "desc": "Projeto de avanço, atraso e avanço-atraso pelo Bode.",
+     "private": true
+    }
+   ]
+  },
+  {
+   "group": "P2 · Controle moderno",
+   "items": [
+    {
+     "file": "tc3/controle-moderno-01.pdf",
+     "title": "Controle moderno: espaço de estados",
+     "desc": "Modelagem em espaço de estados e solução.",
+     "private": true
+    },
+    {
+     "file": "tc3/matriz-transferencia-rga-canonicas.pdf",
+     "title": "Matriz de transferência, RGA e formas canônicas",
+     "desc": "G(s) = C(sI − A)⁻¹B + D, RGA e emparelhamento, formas canônicas e Jordan.",
+     "private": true,
+     "pages": "Jordan: p. 59"
+    },
+    {
+     "file": "tc3/formas-canonicas.pdf",
+     "title": "Formas canônicas",
+     "desc": "Controlável, observável, diagonal e Jordan.",
+     "private": true
+    },
+    {
+     "file": "tc3/exercicio-formas-canonicas.pdf",
+     "title": "Exercício de formas canônicas",
+     "desc": "Lista de exercícios (1 página).",
+     "private": true
+    },
+    {
+     "file": "tc3/controlabilidade-observabilidade.pdf",
+     "title": "Controlabilidade e observabilidade",
+     "desc": "Matrizes M_c e M_o, posto, estabilizabilidade.",
+     "private": true
+    },
+    {
+     "file": "tc3/alocacao-de-polos.pdf",
+     "title": "Realimentação de estados: alocação de polos",
+     "desc": "u = −Kx, comparação de coeficientes, Ackermann, observadores.",
+     "private": true
+    },
+    {
+     "file": "tc3/lqr.pdf",
+     "title": "LQR",
+     "desc": "Custo quadrático, escolha de Q e R, equação de Riccati.",
+     "private": true,
+     "pages": "Riccati: p. 34"
+    }
+   ]
+  }
+ ]
+}
