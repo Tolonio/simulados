@@ -301,7 +301,8 @@ function why(){
 function material(){
   const G = M.material||[]; if(!G.length) return `<div class="card empty">Sem material cadastrado.</div>`;
   const local = location.protocol==='file:';
-  return `<p class="lead">${local?'Clique para abrir o PDF.':'Os PDFs abrem pelo app da Área de Trabalho (Simulados UFOP.exe). Aqui fica o índice do que tem em cada arquivo.'}</p><div class="th">${G.map(g=>`<section class="card"><h2>${esc(g.group)}</h2>${g.note?`<p class="intro">${g.note}</p>`:''}<div class="fl">${g.items.map(it=>`<div class="fr"><div class="m">${local&&it.file?`<a class="pdf" href="pdf/${encodeURI(it.file)}" target="_blank" rel="noopener">${esc(it.title)}</a>`:`<b>${esc(it.title)}</b>`}${it.pages?`<span class="pg">${esc(it.pages)}</span>`:''}</div><div class="d">${it.desc}</div></div>`).join('')}</div></section>`).join('')}</div>`;
+  const Gs = G.map(g=>({...g, items:g.items.filter(it=>local||!it.private)})).filter(g=>g.items.length);
+  return `<p class="lead">${local?'Clique para abrir o PDF.':'Índice do material da disciplina: o que tem em cada arquivo e em que página começa cada assunto. Os PDFs ficam no Moodle da UFOP.'}</p><div class="th">${Gs.map(g=>`<section class="card"><h2>${esc(g.group)}</h2>${g.note?`<p class="intro">${g.note}</p>`:''}<div class="fl">${g.items.map(it=>`<div class="fr"><div class="m">${local&&it.file?`<a class="pdf" href="pdf/${encodeURI(it.file)}" target="_blank" rel="noopener">${esc(it.title)}</a>`:`<b>${esc(it.title)}</b>`}${it.pages?`<span class="pg">${esc(it.pages)}</span>`:''}</div><div class="d">${it.desc}</div></div>`).join('')}</div></section>`).join('')}</div>`;
 }
 
 function render(){

@@ -51,7 +51,8 @@
      "file": "tc1/guia-de-estudo.pdf",
      "title": "Seu guia: controle digital e transformada z",
      "pages": "p. 57",
-     "desc": "Plano z, discretização com ZOH e PID no Arduino."
+     "desc": "Plano z, discretização com ZOH e PID no Arduino.",
+     "private": true
     }
    ]
   },
@@ -61,13 +62,15 @@
     {
      "file": "tc2/sua-prova-2-corrigida.pdf",
      "title": "Sua Prova 2 corrigida",
-     "desc": "Regulador dead-beat, controlabilidade/observabilidade, discretização (tanque e matriz 2×2), seguidor com integrador. Atenção: na 4b o correto é G = e⁻¹ = 0,3679 e H = 1,2642 (veja a questão EE1)."
+     "desc": "Regulador dead-beat, controlabilidade/observabilidade, discretização (tanque e matriz 2×2), seguidor com integrador. Atenção: na 4b o correto é G = e⁻¹ = 0,3679 e H = 1,2642 (veja a questão EE1).",
+     "private": true
     },
     {
      "file": "tc1/guia-de-estudo.pdf",
      "title": "Seu guia: espaço de estados",
      "pages": "p. 55",
-     "desc": "Da EDO para estados e alocação de polos."
+     "desc": "Da EDO para estados e alocação de polos.",
+     "private": true
     }
    ]
   }

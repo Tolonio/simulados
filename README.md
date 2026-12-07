@@ -1,5 +1,7 @@
 # Simulados UFOP
 
+**Site:** https://tolonio.github.io/simulados-ufop/
+
 Apps de questões para estudar as matérias de Engenharia de Controle e Automação (UFOP).
 Em cada questão você tenta o resultado, pode abrir a **dica de fórmulas** e, ao conferir,
 vê a resposta, a resolução passo a passo e como interpretar o resultado.
@@ -13,6 +15,10 @@ e **Material** (índice dos PDFs da disciplina; no executável os PDFs abrem com
 | CAT169 Acionamentos Elétricos | `acionamentos-eletricos/` | P1, P2, P3 | 23 |
 | CAT141 Teoria de Controle I (Ogata) | `teoria-de-controle-1/` | P1, P2 | 20 |
 | CAT183 Teoria de Controle II (controle digital) | `teoria-de-controle-2/` | P1, P2 | 15 |
+
+## Site
+
+A pasta `docs/` é o site publicado no GitHub Pages (menu + uma página por matéria). Para atualizar, gere os `index.html` e copie para `docs/` com os nomes `resistencia.html`, `acionamentos.html`, `teoria-1.html` e `teoria-2.html`.
 
 ## Como funciona
 
