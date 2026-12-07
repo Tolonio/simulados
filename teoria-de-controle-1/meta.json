@@ -1,0 +1,85 @@
+{
+ "title": "CAT141 Simulado",
+ "h1": "Teoria de Controle I · Simulado",
+ "sub": "CAT141 · UFOP · questões no estilo do Ogata, com dica de fórmulas e resolução",
+ "acc": "#1d7a4a",
+ "acc2": [
+  "#e3f3ea",
+  "#16301f"
+ ],
+ "key": "cat141score",
+ "start": "P2",
+ "provas": [
+  [
+   "P1",
+   "P1"
+  ],
+  [
+   "P2",
+   "P2"
+  ]
+ ],
+ "top": {
+  "modelagem": "Modelagem",
+  "blocos": "Diagrama de blocos",
+  "estabilidade": "Estabilidade e Routh",
+  "resposta": "Resposta transitória",
+  "erro": "Erro em regime",
+  "lgr": "Lugar das raízes",
+  "compensadores": "Avanço e atraso",
+  "pid": "PID e Ziegler-Nichols"
+ },
+ "material": [
+  {
+   "group": "Geral",
+   "items": [
+    {
+     "file": "tc1/plano-de-ensino.pdf",
+     "title": "Plano de ensino CAT141",
+     "desc": "P1 em 09/11 (modelagem a erro em regime); P2 em 14/12 (lugar das raízes, avanço/atraso, projeto pelo LGR); exame especial em 21/12."
+    },
+    {
+     "file": null,
+     "title": "Ogata · Engenharia de Controle Moderno (5ª ed.)",
+     "desc": "Livro-texto. Cap. 2–3: modelagem (mecânicos e elétricos); cap. 5: resposta transitória, Routh e erro em regime; cap. 6: LGR e compensadores de avanço/atraso; cap. 8: PID e Ziegler-Nichols."
+    }
+   ]
+  },
+  {
+   "group": "Seu guia de estudo (feito com seus exercícios)",
+   "note": "Um único PDF; abaixo, onde está cada assunto.",
+   "items": [
+    {
+     "file": "tc1/guia-de-estudo.pdf",
+     "title": "Guia: malha aberta, impedância e amp-op",
+     "pages": "p. 3 · 7 · 9",
+     "desc": "Base física: realimentação, impedâncias e o controlador em forma de circuito."
+    },
+    {
+     "file": "tc1/guia-de-estudo.pdf",
+     "title": "Guia: Laplace, polos e estabilidade",
+     "pages": "Laplace p. 11 · polos e transitório p. 17 · estabilidade e Routh p. 24",
+     "desc": "Conteúdo da P1."
+    },
+    {
+     "file": "tc1/guia-de-estudo.pdf",
+     "title": "Guia: erro, LGR e K",
+     "pages": "erro p. 26 · LGR p. 28 · como achar K p. 32",
+     "desc": "Erro em regime (P1) e lugar das raízes (P2)."
+    },
+    {
+     "file": "tc1/guia-de-estudo.pdf",
+     "title": "Guia: controladores e compensadores",
+     "pages": "P, I, D, PID, Z-N p. 33 · avanço e atraso p. 41",
+     "desc": "Conteúdo da P2."
+    },
+    {
+     "file": "tc1/guia-de-estudo.pdf",
+     "title": "Guia: exercícios resolvidos e formulário",
+     "pages": "resolvidos p. 59 · propostos p. 71 · formulário p. 72",
+     "desc": "Seus exercícios conferidos (Routh, LGR, P, PID, avanço) e o formulário de bolso."
+    }
+   ]
+  }
+ ]
+}

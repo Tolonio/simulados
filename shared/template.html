@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CAT169 Simulado</title>
+<title>__TITLE__</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
@@ -13,7 +13,7 @@
    PICTURE: a própria questão com seu desenho técnico (viga, seção, elemento de tensão)
    COLOUR and TYPE: pedra, preto, tijolo como acento; Schibsted Grotesk
    LAYOUT: barra de provas, abas Praticar/Teoria, cartão central de questão */
-:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#221f1c);--ink:light-dark(#141210,#ece8e2);--mute:light-dark(#625d56,#a9a39a);--line:light-dark(#cfcac2,#3a3530);--acc:#1f5fd1;--acc2:light-dark(#e6eefc,#18243d);--ok:light-dark(#1d6b3a,#6fd39a);--okbg:light-dark(#e3f3e8,#16301f);--bad:light-dark(#b3261e,#ff8a80);--badbg:light-dark(#fbe4e2,#3a1b19)}
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#221f1c);--ink:light-dark(#141210,#ece8e2);--mute:light-dark(#625d56,#a9a39a);--line:light-dark(#cfcac2,#3a3530);--acc:__ACC__;--acc2:light-dark(__ACC2L__,__ACC2D__);--ok:light-dark(#1d6b3a,#6fd39a);--okbg:light-dark(#e3f3e8,#16301f);--bad:light-dark(#b3261e,#ff8a80);--badbg:light-dark(#fbe4e2,#3a1b19)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
@@ -34,14 +34,14 @@ header p{margin:4px 0 14px;color:light-dark(#cfc9c0,#625d56);font-size:15px}
 .provas small{font-weight:400;font-size:13px;margin-left:6px}
 </style>
 <header><div class="wrap">
-<h1>Acionamentos Elétricos · Simulado</h1>
-<p>CAT169 · UFOP · questões no estilo das provas, com dica de fórmulas e resolução (notação do Rashid)</p>
+<h1>__H1__</h1>
+<p>__SUB__</p>
 <nav class="provas" id="provas"></nav>
 </div></header>
 
 <style>
 .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:18px 0 6px}
-.seg{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px}
 .seg button{border:0;background:transparent;border-radius:8px;padding:8px 14px;min-height:40px;font-weight:500}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .score{margin-left:auto;font-size:14px;color:var(--mute)}
@@ -53,7 +53,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 </style>
 <main class="wrap">
 <div class="bar">
- <div class="seg" role="group" aria-label="Modo"><button id="mPr" aria-pressed="true">Praticar</button><button id="mTh" aria-pressed="false">Teoria e formulário</button></div>
+ <div class="seg" role="group" aria-label="Modo"><button id="mPr" aria-pressed="true">Praticar</button><button id="mTh" aria-pressed="false">Teoria e formulário</button><button id="mWh" aria-pressed="false">Por trás</button><button id="mMa" aria-pressed="false">Material</button></div>
  <div class="score" id="score"></div>
 </div>
 <div id="view"></div>
@@ -118,6 +118,11 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 .toc{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
 .toc a{flex:none;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--acc);padding:4px 2px;font-size:15px}
 .empty{padding:40px 20px;text-align:center;color:var(--mute)}
+.lead{max-width:72ch;color:var(--mute);margin:0 0 14px}
+.why p{max-width:72ch;margin:0 0 12px}
+.why p:last-child{margin-bottom:0}
+a.pdf{color:var(--acc);font-weight:700;text-decoration:none;border-bottom:2px solid currentColor}
+.pg{display:block;font-size:13px;color:var(--mute);margin-top:4px}
 </style>
 
 <script type="application/json" id="data">__DATA__</script>
@@ -126,13 +131,14 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 <script>
 {
 const D = JSON.parse(document.getElementById('data').textContent);
-const TOP = {chaves:'Chaves estáticas',retificadores:'Retificadores',cccc:'Conversores CC-CC',maqcc:'Motores CC',inversores:'Inversores',mit:'Motor de indução',flexao:'Flexão',cisalhamento:'Cisalhamento em vigas',deflexao:'Deflexão',torcao:'Torção',flambagem:'Flambagem',tensoes:'Estado de tensões',
-  estatica:'Estática e reações',vigas:'Esforços em vigas',trelicas:'Treliças',axial:'Tensão normal e FS',cisal:'Cisalhamento médio e ligações',deform:'Deformação, Hooke e Poisson',termica:'Temperatura e hiperestáticos'};
-const PROVAS = [['P1','P1'],['P2','P2'],['P3','P3'],['G','Geral']];
-const S = {prova:'P3', mode:'pr', topic:'all', idx:0, stage:'q', hint:false, ans:{}};
+const M = D.meta || {};
+const TOP = M.top || {};
+const PK = (M.provas||[['P1','P1'],['P2','P2'],['P3','P3']]).map(x=>x[0]);
+const PROVAS = [...(M.provas||[['P1','P1'],['P2','P2'],['P3','P3']]), ['G','Geral']];
+const S = {prova:M.start||PK[PK.length-1], mode:'pr', topic:'all', idx:0, stage:'q', hint:false, ans:{}};
 let score = {};
-try{ score = JSON.parse(localStorage.getItem('cat169score')||'{}') }catch(e){}
-const save = () => { try{ localStorage.setItem('cat169score', JSON.stringify(score)) }catch(e){} };
+try{ score = JSON.parse(localStorage.getItem(M.key||'simscore')||'{}') }catch(e){}
+const save = () => { try{ localStorage.setItem(M.key||'simscore', JSON.stringify(score)) }catch(e){} };
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = (v) => { const a = Math.abs(v); const d = a>=1000?1:a>=100?2:a>=1?3:a>=0.01?4:6; return Number(v.toFixed(d)).toLocaleString('pt-BR',{maximumFractionDigits:d}); };
@@ -140,11 +146,11 @@ const parse = s => { s = String(s).trim().replace(/\s/g,''); if(!s) return null;
 const math = el => { if (window.renderMathInElement) renderMathInElement(el,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false}); };
 
 let ORDER=null;
-function bank(){ if (S.prova==='G'){ const all=['P1','P2','P3'].flatMap(p => (D[p]?.q||[]).map(q => ({...q, prova:p}))); if(!ORDER||ORDER.length!==all.length){ ORDER=all.map((_,i)=>i); for(let i=ORDER.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ORDER[i],ORDER[j]]=[ORDER[j],ORDER[i]];} } return ORDER.map(i=>all[i]); } return (D[S.prova]?.q||[]).map(q=>({...q,prova:S.prova})); }
+function bank(){ if (S.prova==='G'){ const all=PK.flatMap(p => (D[p]?.q||[]).map(q => ({...q, prova:p}))); if(!ORDER||ORDER.length!==all.length){ ORDER=all.map((_,i)=>i); for(let i=ORDER.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ORDER[i],ORDER[j]]=[ORDER[j],ORDER[i]];} } return ORDER.map(i=>all[i]); } return (D[S.prova]?.q||[]).map(q=>({...q,prova:S.prova})); }
 function list(){ const b = bank(); return S.topic==='all' ? b : b.filter(q => q.topic===S.topic); }
 
 function renderProvas(){
-  $('provas').innerHTML = PROVAS.map(([k,l]) => { const n = k==='G' ? ['P1','P2','P3'].reduce((a,p)=>a+(D[p]?.q.length||0),0) : (D[k]?.q.length||0);
+  $('provas').innerHTML = PROVAS.map(([k,l]) => { const n = k==='G' ? PK.reduce((a,p)=>a+(D[p]?.q.length||0),0) : (D[k]?.q.length||0);
     return `<button data-p="${k}" aria-pressed="${S.prova===k}" ${n?'':'disabled'}>${l}<small>${n?n+' questões':'em breve'}</small></button>`; }).join('');
   $('provas').querySelectorAll('button').forEach(b => b.onclick = () => { S.prova=b.dataset.p; if(S.prova==='G') ORDER=null; S.topic='all'; S.idx=0; S.stage='q'; S.hint=false; S.ans={}; render(); });
 }
@@ -278,17 +284,30 @@ function practice(){
 
 /* ---------- teoria ---------- */
 function theory(){
-  const ps = S.prova==='G' ? ['P1','P2','P3'] : [S.prova]; const T = ps.flatMap(p => D[p]?.th||[]);
+  const ps = S.prova==='G' ? PK : [S.prova]; const T = ps.flatMap(p => D[p]?.th||[]);
   if(!T.length) return `<div class="card empty">Teoria ainda não disponível para esta prova.</div>`;
   return `<nav class="toc">${T.map((t,i)=>`<a href="#t${i}">${esc(t.title)}</a>`).join('')}</nav><div class="th">${T.map((t,i)=>`<section class="card" id="t${i}"><h2>${esc(t.title)}</h2><p class="intro">${t.intro}</p>
    <div class="fl">${t.f.map(([m,d])=>`<div class="fr"><div class="m">\\[${m}\\]</div><div class="d">${d}</div></div>`).join('')}</div>
    <div class="cols"><div><h3>Como interpretar</h3><ul>${t.interp.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="trap"><h3>Pegadinhas comuns</h3><ul>${t.traps.map(x=>`<li>${x}</li>`).join('')}</ul></div></div></section>`).join('')}</div>`;
 }
 
+/* ---------- por trás ---------- */
+function why(){
+  const ps = S.prova==='G' ? PK : [S.prova]; const T = ps.flatMap(p => D[p]?.th||[]).filter(t=>t.why);
+  if(!T.length) return `<div class="card empty">Ainda não há explicações para esta prova.</div>`;
+  return `<p class="lead">De onde as fórmulas vêm e o que acontece fisicamente. Leia antes de decorar: entendendo o caminho, você reconstrói a fórmula na prova.</p><nav class="toc">${T.map((t,i)=>`<a href="#w${i}">${esc(t.title)}</a>`).join('')}</nav><div class="th">${T.map((t,i)=>`<section class="card why" id="w${i}"><h2>${esc(t.title)}</h2>${t.why.map(x=>`<p>${x}</p>`).join('')}</section>`).join('')}</div>`;
+}
+/* ---------- material ---------- */
+function material(){
+  const G = M.material||[]; if(!G.length) return `<div class="card empty">Sem material cadastrado.</div>`;
+  const local = location.protocol==='file:';
+  return `<p class="lead">${local?'Clique para abrir o PDF.':'Os PDFs abrem pelo app da Área de Trabalho (Simulados UFOP.exe). Aqui fica o índice do que tem em cada arquivo.'}</p><div class="th">${G.map(g=>`<section class="card"><h2>${esc(g.group)}</h2>${g.note?`<p class="intro">${g.note}</p>`:''}<div class="fl">${g.items.map(it=>`<div class="fr"><div class="m">${local&&it.file?`<a class="pdf" href="pdf/${encodeURI(it.file)}" target="_blank" rel="noopener">${esc(it.title)}</a>`:`<b>${esc(it.title)}</b>`}${it.pages?`<span class="pg">${esc(it.pages)}</span>`:''}</div><div class="d">${it.desc}</div></div>`).join('')}</div></section>`).join('')}</div>`;
+}
+
 function render(){
   renderProvas(); renderScore();
-  $('mPr').setAttribute('aria-pressed', S.mode==='pr'); $('mTh').setAttribute('aria-pressed', S.mode==='th');
-  const v = $('view'); v.innerHTML = S.mode==='pr' ? chips()+practice() : theory(); math(v);
+  [['mPr','pr'],['mTh','th'],['mWh','wh'],['mMa','ma']].forEach(([id,m])=>$(id).setAttribute('aria-pressed', S.mode===m));
+  const v = $('view'); v.innerHTML = S.mode==='pr' ? chips()+practice() : S.mode==='th' ? theory() : S.mode==='wh' ? why() : material(); math(v);
   v.querySelectorAll('.chips button').forEach(b => b.onclick = () => { S.topic=b.dataset.t; S.idx=0; S.stage='q'; S.hint=false; render(); });
   const L = list(), q = L[S.idx];
   v.querySelectorAll('.part input, .part select').forEach(inp => { const i = +inp.id.slice(1); inp.oninput = inp.onchange = () => { S.ans[q.id+'_'+i] = inp.value; }; inp.onkeydown = e => { if(e.key==='Enter') $('go')?.click(); }; });
@@ -301,6 +320,9 @@ function render(){
 }
 $('mPr').onclick = () => { S.mode='pr'; render(); };
 $('mTh').onclick = () => { S.mode='th'; render(); };
+$('mWh').onclick = () => { S.mode='wh'; render(); };
+$('mMa').onclick = () => { S.mode='ma'; render(); };
+document.title = M.title || document.title;
 document.addEventListener('keydown', e => { if(S.mode!=='pr' || e.target.tagName==='INPUT') return; if(e.key==='ArrowRight') $('next')?.click(); if(e.key==='ArrowLeft') $('prev')?.click(); });
 render();
 if(!window.renderMathInElement) window.addEventListener('load', render);

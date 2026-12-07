@@ -1,0 +1,20 @@
+"""Uso: python3 shared/build.py <pasta>. Junta meta.json, p*.json, th_*.json e why_*.json no template."""
+import json, sys, os
+here = os.path.dirname(os.path.abspath(__file__))
+folder = sys.argv[1]
+meta = json.load(open(os.path.join(folder, 'meta.json')))
+D = {'meta': meta}
+for k, _ in meta['provas']:
+    q = os.path.join(folder, f'{k.lower()}.json'); th = os.path.join(folder, f'th_{k.lower()}.json'); wh = os.path.join(folder, f'why_{k.lower()}.json')
+    if not os.path.exists(q): continue
+    D[k] = {'q': json.load(open(q)), 'th': json.load(open(th)) if os.path.exists(th) else []}
+    if os.path.exists(wh):
+        why = json.load(open(wh))
+        for t in D[k]['th']:
+            if t['topic'] in why: t['why'] = why[t['topic']]
+s = json.dumps(D, ensure_ascii=False).replace('</', '<\\/')
+t = open(os.path.join(here, 'template.html')).read()
+for a, b in (('__TITLE__', meta['title']), ('__H1__', meta['h1']), ('__SUB__', meta['sub']), ('__ACC__', meta['acc']), ('__ACC2L__', meta['acc2'][0]), ('__ACC2D__', meta['acc2'][1]), ('__DATA__', s)):
+    t = t.replace(a, b)
+open(os.path.join(folder, 'index.html'), 'w').write(t)
+print(folder, {k: len(v['q']) for k, v in D.items() if k != 'meta'})

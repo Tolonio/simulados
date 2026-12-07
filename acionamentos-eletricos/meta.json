@@ -1,0 +1,122 @@
+{
+ "title": "CAT169 Simulado",
+ "h1": "Acionamentos Elétricos · Simulado",
+ "sub": "CAT169 · UFOP · questões no estilo das provas, com dica de fórmulas e resolução (notação do Rashid)",
+ "acc": "#1f5fd1",
+ "acc2": [
+  "#e6eefc",
+  "#18243d"
+ ],
+ "key": "cat169score",
+ "start": "P3",
+ "provas": [
+  [
+   "P1",
+   "P1"
+  ],
+  [
+   "P2",
+   "P2"
+  ],
+  [
+   "P3",
+   "P3"
+  ]
+ ],
+ "top": {
+  "chaves": "Chaves estáticas",
+  "retificadores": "Retificadores",
+  "cccc": "Conversores CC-CC",
+  "maqcc": "Motores CC",
+  "inversores": "Inversores",
+  "mit": "Motor de indução"
+ },
+ "material": [
+  {
+   "group": "P1: eletrônica de potência",
+   "items": [
+    {
+     "file": "acion/1-introducao.pdf",
+     "title": "1 · Introdução",
+     "desc": "Visão geral da eletrônica de potência e dos conversores."
+    },
+    {
+     "file": "acion/2-chaves-estaticas.pdf",
+     "title": "2 · Chaves estáticas",
+     "pages": "diodo p. 6 · perdas p. 23 · TBJ p. 25 · MOSFET p. 36 · IGBT p. 52 · SCR p. 56 · GTO p. 64",
+     "desc": "Semicondutores de potência e suas perdas."
+    },
+    {
+     "file": "acion/3-retificadores.pdf",
+     "title": "3 · Retificadores CA-CC",
+     "pages": "meia onda p. 3 · onda completa p. 36 · trifásicos p. 56 · controlado meia onda p. 78 · monofásicos controlados p. 98 · trifásicos controlados p. 120",
+     "desc": "Retificadores a diodo e a tiristor, carga R e RL, com exemplos."
+    },
+    {
+     "file": "acion/4-conversores-cc-cc.pdf",
+     "title": "4 · Conversores CC-CC",
+     "pages": "buck p. 39 · valores críticos p. 51 · boost p. 54 · buck-boost p. 63",
+     "desc": "Choppers, ondulação, L e C críticos."
+    },
+    {
+     "file": "acion/pratica-1-retificador.pdf",
+     "title": "Prática I · Retificador monofásico",
+     "desc": "Roteiro do laboratório (meia onda, onda completa, filtro capacitivo)."
+    },
+    {
+     "file": "acion/prova-antiga-p1-a.pdf",
+     "title": "Prova antiga P1 (a)",
+     "desc": "Ponte com carga RL, microrrede de recarga de VE, buck-boost."
+    },
+    {
+     "file": "acion/prova-antiga-p1-b.pdf",
+     "title": "Prova antiga P1 (b)",
+     "desc": "Meia onda controlado, estação de recarga (ponte trifásica + CC-CC), buck-boost."
+    }
+   ]
+  },
+  {
+   "group": "P2: acionamento de motores CC",
+   "items": [
+    {
+     "file": "acion/6-1-motores-cc.pdf",
+     "title": "6.1 · Características de motores CC",
+     "pages": "excitação independente p. 16 · série p. 40 · conversores CC-CC p. 68 · malha fechada p. 92",
+     "desc": "Equações do motor, acionamentos mono e trifásicos, chopper e controle em malha fechada."
+    },
+    {
+     "file": "acion/prova-antiga-p2-a.pdf",
+     "title": "Prova antiga P2 (a)",
+     "desc": "Semiconversor, conversor trifásico, chopper e malha fechada."
+    },
+    {
+     "file": "acion/prova-antiga-p2-b.pdf",
+     "title": "Prova antiga P2 (b)",
+     "desc": "Conversor trifásico, motor série, malha fechada."
+    }
+   ]
+  },
+  {
+   "group": "P3: inversores e motor de indução",
+   "items": [
+    {
+     "file": "acion/5-inversores.pdf",
+     "title": "5 · Inversores",
+     "pages": "parâmetros de desempenho p. 6 · meia ponte p. 14 · ponte p. 30 · trifásicos p. 41 · PWM p. 61",
+     "desc": "Inversores mono e trifásicos, DHT e modulação."
+    },
+    {
+     "file": "acion/7-1-motor-de-inducao.pdf",
+     "title": "7.1 · Conceitos básicos do MIT",
+     "pages": "campo girante p. 13 · escorregamento p. 25 · V/f p. 29 · circuito equivalente p. 32 · desempenho p. 45 · torque máximo p. 60",
+     "desc": "Circuito equivalente, potências, torques e controle V/f."
+    },
+    {
+     "file": "acion/prova-antiga-p3.pdf",
+     "title": "Prova antiga P3",
+     "desc": "Meia ponte, MIT pelo circuito aproximado, controle por frequência."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "title": "CAT183 Simulado",
+ "h1": "Teoria de Controle II · Simulado",
+ "sub": "CAT183 · UFOP · controle digital: transformada z, ZOH, espaço de estados discreto e observadores",
+ "acc": "#0f766e",
+ "acc2": [
+  "#dff3f1",
+  "#12302d"
+ ],
+ "key": "cat183score",
+ "start": "P2",
+ "provas": [
+  [
+   "P1",
+   "P1"
+  ],
+  [
+   "P2",
+   "P2"
+  ]
+ ],
+ "top": {
+  "tz": "Transformada z",
+  "zoh": "ZOH e FT pulsada",
+  "estz": "Plano z e estabilidade",
+  "projz": "Projeto digital",
+  "ee": "Espaço de estados discreto",
+  "realim": "Realimentação de estados",
+  "obs": "Observadores"
+ },
+ "material": [
+  {
+   "group": "Geral",
+   "items": [
+    {
+     "file": "tc2/plano-de-ensino.pdf",
+     "title": "Plano de ensino CAT183",
+     "desc": "P1 (22/10): transformada z, ZOH, Jury, LGR discreto, PID digital, dead-beat. P2 (04/12): espaço de estados discreto, controlabilidade, alocação de polos, integrador, observadores."
+    }
+   ]
+  },
+  {
+   "group": "P1: sistemas discretos",
+   "items": [
+    {
+     "file": "tc2/prova-antiga-p1-2026-1.pdf",
+     "title": "Prova antiga P1 (2026/1)",
+     "desc": "Transformada z inversa, discretização com ZOH e malha fechada com Kp, mapeamento s → z, LGR discreto com pico de 10%."
+    },
+    {
+     "file": "tc1/guia-de-estudo.pdf",
+     "title": "Seu guia: controle digital e transformada z",
+     "pages": "p. 57",
+     "desc": "Plano z, discretização com ZOH e PID no Arduino."
+    }
+   ]
+  },
+  {
+   "group": "P2: espaço de estados discreto",
+   "items": [
+    {
+     "file": "tc2/sua-prova-2-corrigida.pdf",
+     "title": "Sua Prova 2 corrigida",
+     "desc": "Regulador dead-beat, controlabilidade/observabilidade, discretização (tanque e matriz 2×2), seguidor com integrador. Atenção: na 4b o correto é G = e⁻¹ = 0,3679 e H = 1,2642 (veja a questão EE1)."
+    },
+    {
+     "file": "tc1/guia-de-estudo.pdf",
+     "title": "Seu guia: espaço de estados",
+     "pages": "p. 55",
+     "desc": "Da EDO para estados e alocação de polos."
+    }
+   ]
+  }
+ ]
+}

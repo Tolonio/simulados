@@ -1,0 +1,156 @@
+{
+ "title": "CIV107 Simulado",
+ "h1": "Resistência dos Materiais · Simulado",
+ "sub": "CIV107 · UFOP · questões no estilo das listas, com dica de fórmulas e resolução",
+ "acc": "#c8371e",
+ "acc2": [
+  "#fbe9e5",
+  "#3a1f19"
+ ],
+ "key": "civ107score",
+ "start": "P3",
+ "provas": [
+  [
+   "P1",
+   "P1"
+  ],
+  [
+   "P2",
+   "P2"
+  ],
+  [
+   "P3",
+   "P3"
+  ]
+ ],
+ "top": {
+  "estatica": "Estática e reações",
+  "vigas": "Esforços em vigas",
+  "trelicas": "Treliças",
+  "axial": "Tensão normal e FS",
+  "cisal": "Cisalhamento médio e ligações",
+  "deform": "Deformação, Hooke e Poisson",
+  "termica": "Temperatura e hiperestáticos",
+  "flexao": "Flexão",
+  "cisalhamento": "Cisalhamento em vigas",
+  "deflexao": "Deflexão",
+  "torcao": "Torção",
+  "flambagem": "Flambagem",
+  "tensoes": "Estado de tensões"
+ },
+ "material": [
+  {
+   "group": "Geral",
+   "items": [
+    {
+     "file": "res/plano-de-ensino.pdf",
+     "title": "Plano de ensino",
+     "desc": "Datas das provas e o que cai em cada uma (P1: tópicos 1–3; P2: 4–7; P3: 8–10)."
+    }
+   ]
+  },
+  {
+   "group": "P1: estática, vigas e treliças",
+   "items": [
+    {
+     "file": "res/slides-2-estatica.pdf",
+     "title": "Slides 2 · Estática fundamental",
+     "desc": "Apoios, graus de liberdade, equações de equilíbrio e reações."
+    },
+    {
+     "file": "res/slides-3-vigas.pdf",
+     "title": "Slides 3 · Vigas",
+     "desc": "Esforços internos (N, V, M), convenção de sinais e diagramas."
+    },
+    {
+     "file": "res/slides-4-trelicas.pdf",
+     "title": "Slides 4 · Treliças",
+     "desc": "Método dos nós e método das seções."
+    },
+    {
+     "file": "res/lista-p1-1-reacoes.pdf",
+     "title": "Lista P1 (1) · Reações",
+     "desc": "Reações de apoio em vigas e pórticos (itens a–i)."
+    },
+    {
+     "file": "res/resolucao-p1-1-reacoes.pdf",
+     "title": "Resolução · Reações",
+     "desc": "Resolução manuscrita da lista 1."
+    },
+    {
+     "file": "res/lista-p1-2-vigas.pdf",
+     "title": "Lista P1 (2) · Vigas",
+     "desc": "Diagramas de esforços internos (a–e)."
+    },
+    {
+     "file": "res/resolucao-p1-2-vigas.pdf",
+     "title": "Resolução · Vigas",
+     "desc": "Resolução da lista 2 com equações e diagramas."
+    },
+    {
+     "file": "res/lista-p1-3-trelicas.pdf",
+     "title": "Lista P1 (3) · Treliças",
+     "desc": "Nós (treliças 1–4) e seções (barras pedidas)."
+    },
+    {
+     "file": "res/resolucao-p1-3-trelicas.pdf",
+     "title": "Resolução · Treliças",
+     "desc": "Resolução da lista 3."
+    }
+   ]
+  },
+  {
+   "group": "P2: tensão, deformação e ligações",
+   "items": [
+    {
+     "file": "res/slides-5-resistencia-parte1.pdf",
+     "title": "Slides 5 · Resistência (parte 1)",
+     "pages": "tensão normal média p. 21 · cisalhamento p. 43 · plano oblíquo p. 68 · diagrama σ-ε p. 94 · Hooke p. 107 · Poisson p. 111 · temperatura p. 135",
+     "desc": "Tensão e deformação axial, cisalhamento médio, esmagamento, FS, temperatura."
+    },
+    {
+     "file": "res/lista-p2.pdf",
+     "title": "Lista P2",
+     "desc": "19 questões: barras soldadas, punção, pinos, juntas coladas, δ = PL/EA, temperatura, Poisson."
+    },
+    {
+     "file": "res/resolucao-p2.pdf",
+     "title": "Resolução · Lista P2",
+     "desc": "Resolução manuscrita."
+    }
+   ]
+  },
+  {
+   "group": "P3: flexão, torção, flambagem e tensões",
+   "items": [
+    {
+     "file": "res/slides-6-resistencia-parte2.pdf",
+     "title": "Slides 6 · Resistência (parte 2)",
+     "pages": "flexão pura p. 3 · centroide p. 11 · momento de inércia p. 24 · cisalhamento em vigas p. 87",
+     "desc": "Flexão, propriedades de seção, carga excêntrica, cisalhamento em vigas."
+    },
+    {
+     "file": "res/slides-7-resistencia-parte3.pdf",
+     "title": "Slides 7 · Resistência (parte 3)",
+     "pages": "linha elástica p. 6 · hiperestáticas p. 53 · torção p. 74 · flambagem p. 113 · estudo das tensões p. 147 · tensões principais p. 168",
+     "desc": "Deflexão, torção, flambagem e estado plano de tensões."
+    },
+    {
+     "file": "res/lista-p3-1.pdf",
+     "title": "Lista P3 (1)",
+     "desc": "Flexão (10–12) e cisalhamento em vigas (13–16)."
+    },
+    {
+     "file": "res/lista-p3-2.pdf",
+     "title": "Lista P3 (2)",
+     "desc": "Deflexão, torção, flambagem e estudo das tensões (1–16)."
+    },
+    {
+     "file": "res/resolucao-p3.pdf",
+     "title": "Resolução · Lista P3",
+     "desc": "62 páginas manuscritas, na ordem das listas."
+    }
+   ]
+  }
+ ]
+}
