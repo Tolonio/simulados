@@ -32,8 +32,23 @@ header p{margin:4px 0 14px;color:light-dark(#cfc9c0,#625d56);font-size:15px}
 .provas button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
 .provas button:disabled{opacity:.45;cursor:default}
 .provas small{font-weight:400;font-size:13px;margin-left:6px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.top a,.top button{color:light-dark(#e7e4df,#171513);background:transparent;border:1px solid light-dark(#5a554f,#b9b3aa);border-radius:8px;padding:6px 12px;min-height:36px;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:7px}
+.top a:hover,.top button:hover{border-color:var(--acc)}
+.dot{width:8px;height:8px;border-radius:50%;background:#8a847b}.dot.on{background:#3fbf73}
+dialog.sync{border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);max-width:min(520px,92vw);padding:22px 24px}
+dialog.sync::backdrop{background:#0008}
+dialog.sync h2{margin:0 0 6px;font-size:20px}dialog.sync h3{margin:18px 0 6px;font-size:16px}
+dialog.sync p{margin:6px 0;color:var(--mute);font-size:14.5px}
+dialog.sync .row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+dialog.sync button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 14px;min-height:40px}
+dialog.sync button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+dialog.sync input{flex:1;min-width:200px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:8px 10px;font:inherit}
+dialog.sync a{color:var(--acc)}
+#syncMsg{font-weight:500;color:var(--ink)}
 </style>
 <header><div class="wrap">
+<div class="top"><a href="index.html" id="back">← Todas as matérias</a><button id="syncB" type="button"><span class="dot" id="syncDot"></span>Salvar progresso</button></div>
 <h1>Teoria de Controle II · Simulado</h1>
 <p>CAT183 · UFOP · controle digital: transformada z, ZOH, espaço de estados discreto e observadores</p>
 <nav class="provas" id="provas"></nav>
@@ -58,6 +73,19 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 </div>
 <div id="view"></div>
 </main>
+<dialog class="sync" id="syncD">
+ <h2>Salvar progresso</h2>
+ <p>Respostas digitadas, acertos e a questão em que você parou ficam salvos sozinhos <b>neste navegador</b>. Para levar para outro computador ou celular, use o arquivo ou o GitHub.</p>
+ <p id="syncMsg"></p>
+ <h3>Arquivo</h3>
+ <div class="row"><button id="expB" type="button">Baixar arquivo de progresso</button><button id="impB" type="button">Carregar arquivo</button><input type="file" id="impF" accept=".json,application/json" hidden></div>
+ <h3>GitHub (sincroniza entre aparelhos)</h3>
+ <div id="ghOff"><p>Crie um token com só a permissão <b>gist</b> (<a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=Simulados%20UFOP" target="_blank" rel="noopener">abrir no GitHub</a>), cole aqui e conecte. O progresso vai para um gist secreto na sua conta e volta em qualquer aparelho em que você conectar.</p>
+  <div class="row"><input id="ghTok" type="password" placeholder="ghp_… ou github_pat_…" autocomplete="off"><button id="ghCon" class="pri" type="button">Conectar</button></div></div>
+ <div id="ghOn" hidden><p>Conectado como <b id="ghUser"></b>. Cada resposta corrigida é enviada automaticamente.</p>
+  <div class="row"><button id="ghPush" class="pri" type="button">Enviar agora</button><button id="ghPull" type="button">Trazer do GitHub</button><button id="ghOut" type="button">Desconectar</button></div></div>
+ <div class="row" style="justify-content:flex-end"><button id="syncX" type="button">Fechar</button></div>
+</dialog>
 
 <style>
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:28px}
@@ -138,7 +166,11 @@ const PROVAS = [...(M.provas||[['P1','P1'],['P2','P2'],['P3','P3']]), ['G','Gera
 const S = {prova:M.start||PK[PK.length-1], mode:'pr', topic:'all', idx:0, stage:'q', hint:false, ans:{}};
 let score = {};
 try{ score = JSON.parse(localStorage.getItem(M.key||'simscore')||'{}') }catch(e){}
-const save = () => { try{ localStorage.setItem(M.key||'simscore', JSON.stringify(score)) }catch(e){} };
+const SK = (M.key||'simscore')+'_state';
+try{ const st = JSON.parse(localStorage.getItem(SK)||'null'); if(st){ if(st.prova && (st.prova==='G'||PK.includes(st.prova))) S.prova=st.prova; ['mode','topic','idx'].forEach(k=>{ if(st[k]!==undefined) S[k]=st[k]; }); S.ans = st.ans||{}; } }catch(e){}
+let saveT=null;
+const saveState = () => { try{ localStorage.setItem(SK, JSON.stringify({prova:S.prova,mode:S.mode,topic:S.topic,idx:S.idx,ans:S.ans,t:Date.now()})) }catch(e){} };
+const save = () => { try{ localStorage.setItem(M.key||'simscore', JSON.stringify(score)) }catch(e){} saveState(); SYNC.later(); };
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = (v) => { const a = Math.abs(v); const d = a>=1000?1:a>=100?2:a>=1?3:a>=0.01?4:6; return Number(v.toFixed(d)).toLocaleString('pt-BR',{maximumFractionDigits:d}); };
@@ -311,7 +343,8 @@ function render(){
   const v = $('view'); v.innerHTML = S.mode==='pr' ? chips()+practice() : S.mode==='th' ? theory() : S.mode==='wh' ? why() : material(); math(v);
   v.querySelectorAll('.chips button').forEach(b => b.onclick = () => { S.topic=b.dataset.t; S.idx=0; S.stage='q'; S.hint=false; render(); });
   const L = list(), q = L[S.idx];
-  v.querySelectorAll('.part input, .part select').forEach(inp => { const i = +inp.id.slice(1); inp.oninput = inp.onchange = () => { S.ans[q.id+'_'+i] = inp.value; }; inp.onkeydown = e => { if(e.key==='Enter') $('go')?.click(); }; });
+  v.querySelectorAll('.part input, .part select').forEach(inp => { const i = +inp.id.slice(1); inp.oninput = inp.onchange = () => { S.ans[q.id+'_'+i] = inp.value; clearTimeout(saveT); saveT=setTimeout(saveState,400); }; inp.onkeydown = e => { if(e.key==='Enter') $('go')?.click(); }; });
+  saveState();
   const on = (id,fn) => { const e=$(id); if(e) e.onclick=fn; };
   on('hintB', () => { S.hint=!S.hint; render(); });
   on('go', () => { const r = check(q); if(r.some(x=>x.u!==null)) { score[q.id] = r.every(x=>x.ok); save(); } S.stage='res'; render(); window.scrollTo({top:0,behavior:'smooth'}); });
@@ -323,6 +356,52 @@ $('mPr').onclick = () => { S.mode='pr'; render(); };
 $('mTh').onclick = () => { S.mode='th'; render(); };
 $('mWh').onclick = () => { S.mode='wh'; render(); };
 $('mMa').onclick = () => { S.mode='ma'; render(); };
+const SYNC = (() => {
+  const GF='simulados-progresso.json', DESC='Simulados UFOP · progresso', API='https://api.github.com';
+  const ls = { get:k=>{try{return localStorage.getItem(k)}catch(e){return null}}, set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}, del:k=>{try{localStorage.removeItem(k)}catch(e){}} };
+  const msg = s => { $('syncMsg').textContent = s||''; };
+  const keys = () => { const out=[]; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(/score/.test(k)) out.push(k); } }catch(e){} return out; };
+  const collect = () => { const o={}; keys().forEach(k=>{ try{ o[k]=JSON.parse(ls.get(k)) }catch(e){} }); return {app:'simulados-ufop',v:1,saved:new Date().toISOString(),data:o}; };
+  const merge = (pack) => { if(!pack||!pack.data) throw new Error('arquivo inválido'); let n=0;
+    Object.entries(pack.data).forEach(([k,v])=>{ if(!/score/.test(k)||!v) return; let cur=null; try{cur=JSON.parse(ls.get(k))}catch(e){}
+      let nv; if(/_state$/.test(k)) nv = (!cur || (v.t||0) >= (cur.t||0)) ? {...v, ans:{...(cur&&cur.ans||{}), ...(v.ans||{})}} : {...cur, ans:{...(v.ans||{}), ...(cur.ans||{})}};
+      else nv = {...(cur||{}), ...v};
+      if(JSON.stringify(nv)!==JSON.stringify(cur)){ ls.set(k, JSON.stringify(nv)); n++; } }); return n; };
+  const tok = () => ls.get('simulados_gh_token');
+  const gh = async (path, opt={}) => { const r = await fetch(API+path, {...opt, headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+tok(),...(opt.body?{'Content-Type':'application/json'}:{})}});
+    if(!r.ok) throw new Error(r.status===401?'token inválido ou expirado':r.status===403||r.status===404?'o token precisa da permissão gist':'GitHub respondeu '+r.status); return r.json(); };
+  const findGist = async () => { let id = ls.get('simulados_gh_gist'); if(id) return id;
+    for(let page=1; page<=5; page++){ const L = await gh('/gists?per_page=100&page='+page); const g = L.find(x=>x.files && x.files[GF]); if(g){ ls.set('simulados_gh_gist', g.id); return g.id; } if(L.length<100) break; } return null; };
+  const pull = async () => { const id = await findGist(); if(!id) return 0; const g = await gh('/gists/'+id); const f = g.files[GF]; if(!f) return 0;
+    let txt = f.content; if(f.truncated) txt = await (await fetch(f.raw_url)).text(); return merge(JSON.parse(txt)); };
+  const push = async () => { const files = {[GF]:{content:JSON.stringify(collect(),null,1)}};
+    const id = await findGist(); if(id) await gh('/gists/'+id,{method:'PATCH',body:JSON.stringify({description:DESC,files})}); else { const g = await gh('/gists',{method:'POST',body:JSON.stringify({description:DESC,public:false,files})}); ls.set('simulados_gh_gist', g.id); }
+    ls.set('simulados_gh_last', new Date().toLocaleString('pt-BR')); };
+  let T=null;
+  const dot = (err) => { const on=!!tok(); $('syncDot').className='dot'+(on&&!err?' on':''); $('syncB').title = on ? (err?'Erro ao sincronizar: '+err:'Sincronizado com o GitHub'+(ls.get('simulados_gh_last')?' em '+ls.get('simulados_gh_last'):'')) : 'Progresso salvo neste navegador';
+    $('ghOff').hidden=on; $('ghOn').hidden=!on; $('ghUser').textContent = ls.get('simulados_gh_user')||''; };
+  const later = () => { if(!tok()) return; clearTimeout(T); T = setTimeout(async()=>{ try{ await push(); dot(); }catch(e){ dot(e.message); } }, 2500); };
+  const reloadSoon = () => setTimeout(()=>location.reload(), 700);
+  const wire = () => {
+    $('syncB').onclick = () => { msg(tok()&&ls.get('simulados_gh_last') ? 'Último envio ao GitHub: '+ls.get('simulados_gh_last') : ''); dot(); $('syncD').showModal(); };
+    $('syncX').onclick = () => $('syncD').close();
+    $('expB').onclick = () => { const b = new Blob([JSON.stringify(collect(),null,1)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='simulados-progresso-'+new Date().toISOString().slice(0,10)+'.json'; document.body.appendChild(a); a.click(); a.remove(); msg('Arquivo baixado. Ele tem o progresso de todas as matérias.'); };
+    $('impB').onclick = () => $('impF').click();
+    $('impF').onchange = async () => { const f=$('impF').files[0]; if(!f) return; try{ const n = merge(JSON.parse(await f.text())); msg(n?'Progresso carregado. Recarregando…':'Nada novo nesse arquivo.'); if(n){ later(); reloadSoon(); } }catch(e){ msg('Não consegui ler: '+e.message); } $('impF').value=''; };
+    $('ghCon').onclick = async () => { const v=$('ghTok').value.trim(); if(!v){ msg('Cole o token primeiro.'); return; } ls.set('simulados_gh_token', v); ls.del('simulados_gh_gist'); msg('Conectando…');
+      try{ const u = await gh('/user'); ls.set('simulados_gh_user', u.login); const n = await pull(); await push(); $('ghTok').value=''; dot(); msg(n?'Conectado. Trouxe o progresso salvo antes, recarregando…':'Conectado e enviado.'); if(n) reloadSoon(); }
+      catch(e){ ls.del('simulados_gh_token'); dot(); msg('Não conectou: '+e.message); } };
+    $('ghPush').onclick = async () => { msg('Enviando…'); try{ await push(); dot(); msg('Enviado ('+ls.get('simulados_gh_last')+').'); }catch(e){ dot(e.message); msg('Erro: '+e.message); } };
+    $('ghPull').onclick = async () => { msg('Buscando…'); try{ const n = await pull(); msg(n?'Atualizado do GitHub. Recarregando…':'Já está igual ao GitHub.'); if(n) reloadSoon(); }catch(e){ msg('Erro: '+e.message); } };
+    $('ghOut').onclick = () => { ['simulados_gh_token','simulados_gh_gist','simulados_gh_user','simulados_gh_last'].forEach(ls.del); dot(); msg('Desconectado. O progresso continua salvo neste navegador e no gist.'); };
+    dot();
+    let pulled=false; try{ pulled = !!sessionStorage.getItem('simulados_pulled'); sessionStorage.setItem('simulados_pulled','1'); }catch(e){}
+    if(tok() && !pulled) pull().then(n=>{ if(n) location.reload(); }).catch(e=>dot(e.message));
+  };
+  return {later, wire};
+})();
+SYNC.wire();
+if(S.topic!=='all' && !bank().some(q=>q.topic===S.topic)) S.topic='all';
 document.title = M.title || document.title;
 document.addEventListener('keydown', e => { if(S.mode!=='pr' || e.target.tagName==='INPUT') return; if(e.key==='ArrowRight') $('next')?.click(); if(e.key==='ArrowLeft') $('prev')?.click(); });
 render();
