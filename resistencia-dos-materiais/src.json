@@ -230,5 +230,37 @@
 "ET5": {
 "k": "X",
 "t": ""
+},
+"PV1": {
+"k": "L",
+"t": "P3 2026/1 (prova aplicada), questão 1"
+},
+"PV2": {
+"k": "L",
+"t": "P3 2026/1 (prova aplicada), questão 2"
+},
+"PV3": {
+"k": "L",
+"t": "P3 2026/1 (prova aplicada), questão 3"
+},
+"PV4": {
+"k": "L",
+"t": "P3 2026/1 (prova aplicada), questão 4"
+},
+"PV5": {
+"k": "L",
+"t": "P3 2026/1 (prova aplicada), questão 5"
+},
+"PV6": {
+"k": "L",
+"t": "P3 2026/1 (prova aplicada), questão 6"
+},
+"PV7": {
+"k": "L",
+"t": "P3 2026/1 (prova aplicada), questão 7"
+},
+"PV8": {
+"k": "L",
+"t": "P3 2026/1 (prova aplicada), questão 8"
 }
 }
