@@ -68,7 +68,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 </style>
 <main class="wrap">
 <div class="bar">
- <div class="seg" role="group" aria-label="Modo"><button id="mPr" aria-pressed="true">Praticar</button><button id="mTh" aria-pressed="false">Teoria e formulário</button><button id="mWh" aria-pressed="false">Por trás</button><button id="mMa" aria-pressed="false">Material</button></div>
+ <div class="seg" role="group" aria-label="Modo"><button id="mPr" aria-pressed="true">Praticar</button><button id="mTh" aria-pressed="false">Teoria e formulário</button><button id="mWh" aria-pressed="false">Por trás</button><button id="mFi" aria-pressed="false">Provas antigas</button><button id="mMa" aria-pressed="false">Material</button></div>
  <div class="score" id="score"></div>
 </div>
 <div id="view"></div>
@@ -93,6 +93,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 .qhead h2{margin:0;font-size:21px;line-height:1.2}
 .qhead .tag{font-size:13px;color:var(--mute)}
 .srcw{flex-basis:100%}
+.fqs{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 2px}
+.fq{border:1px solid var(--acc);background:var(--acc2);color:var(--ink);border-radius:99px;padding:6px 12px;min-height:36px;font-size:14px}
 .src{display:inline-flex;align-items:center;gap:6px;font-size:13px;border-radius:99px;padding:3px 10px;border:1px solid var(--line);color:var(--mute);background:var(--bg)}
 .src b{font-weight:700;color:var(--ink)}
 .src.L{border-color:var(--acc);background:var(--acc2)}
@@ -336,6 +338,15 @@ function why(){
   return `<p class="lead">De onde as fórmulas vêm e o que acontece fisicamente. Leia antes de decorar: entendendo o caminho, você reconstrói a fórmula na prova.</p><nav class="toc">${T.map((t,i)=>`<a href="#w${i}">${esc(t.title)}</a>`).join('')}</nav><div class="th">${T.map((t,i)=>`<section class="card why" id="w${i}"><h2>${esc(t.title)}</h2>${t.why.map(x=>`<p>${x}</p>`).join('')}</section>`).join('')}</div>`;
 }
 /* ---------- material ---------- */
+function finas(){
+  const F = M.finas||[]; if(!F.length) return `<div class="card empty">O professor desta matéria ainda não disponibilizou provas antigas.</div>`;
+  const local = location.protocol==='file:';
+  return `<p class="lead">Provas antigas (as "finas") que o professor disponibiliza para treino. Cada questão delas virou uma questão do simulado: clique para resolver com dica e resolução.</p><div class="th">${F.map(fi=>{
+    const pdf = local&&fi.file ? `<a class="pdf" href="pdf/${encodeURI(fi.file)}" target="_blank" rel="noopener">Abrir o PDF</a>` : '';
+    const web = fi.link ? `<a class="pdf" href="${esc(fi.link)}" target="_blank" rel="noopener">${esc(fi.linkLabel||'Abrir no Moodle')}</a>` : '';
+    const qs = (fi.qs||[]).map(([p,id,lab])=>`<button class="fq" data-p="${p}" data-id="${id}">${esc(lab)}</button>`).join('');
+    return `<section class="card"><h2>${esc(fi.title)}</h2>${fi.note?`<p class="intro">${fi.note}</p>`:''}<div class="fl"><div class="fr"><div class="m">${pdf}${pdf&&web?' · ':''}${web}${!pdf&&!web?'<span class="pg">Sem PDF publicado</span>':''}</div></div></div><div class="fqs">${qs||'<span class="pg">Nenhuma questão desta prova no simulado ainda.</span>'}</div></section>`; }).join('')}</div>`;
+}
 function material(){
   const G = M.material||[]; if(!G.length) return `<div class="card empty">Sem material cadastrado.</div>`;
   const local = location.protocol==='file:';
@@ -345,8 +356,9 @@ function material(){
 
 function render(){
   renderProvas(); renderScore();
-  [['mPr','pr'],['mTh','th'],['mWh','wh'],['mMa','ma']].forEach(([id,m])=>$(id).setAttribute('aria-pressed', S.mode===m));
-  const v = $('view'); v.innerHTML = S.mode==='pr' ? chips()+practice() : S.mode==='th' ? theory() : S.mode==='wh' ? why() : material(); math(v);
+  [['mPr','pr'],['mTh','th'],['mWh','wh'],['mFi','fi'],['mMa','ma']].forEach(([id,m])=>$(id).setAttribute('aria-pressed', S.mode===m));
+  const v = $('view'); v.innerHTML = S.mode==='pr' ? chips()+practice() : S.mode==='th' ? theory() : S.mode==='wh' ? why() : S.mode==='fi' ? finas() : material(); math(v);
+  v.querySelectorAll('.fq').forEach(b => b.onclick = () => { S.prova=b.dataset.p; S.topic='all'; S.mode='pr'; ORDER=null; S.idx=Math.max(0,bank().findIndex(q=>q.id===b.dataset.id)); S.stage='q'; S.hint=false; render(); window.scrollTo({top:0,behavior:'smooth'}); });
   v.querySelectorAll('.chips button').forEach(b => b.onclick = () => { S.topic=b.dataset.t; S.idx=0; S.stage='q'; S.hint=false; render(); });
   const L = list(), q = L[S.idx];
   v.querySelectorAll('.part input, .part select').forEach(inp => { const i = +inp.id.slice(1); inp.oninput = inp.onchange = () => { S.ans[q.id+'_'+i] = inp.value; clearTimeout(saveT); saveT=setTimeout(saveState,400); }; inp.onkeydown = e => { if(e.key==='Enter') $('go')?.click(); }; });
@@ -362,6 +374,7 @@ $('mPr').onclick = () => { S.mode='pr'; render(); };
 $('mTh').onclick = () => { S.mode='th'; render(); };
 $('mWh').onclick = () => { S.mode='wh'; render(); };
 $('mMa').onclick = () => { S.mode='ma'; render(); };
+$('mFi').onclick = () => { S.mode='fi'; render(); };
 const SYNC = (() => {
   const GF='simulados-progresso.json', DESC='Simulados UFOP · progresso', API='https://api.github.com';
   const ls = { get:k=>{try{return localStorage.getItem(k)}catch(e){return null}}, set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}, del:k=>{try{localStorage.removeItem(k)}catch(e){}} };

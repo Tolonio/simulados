@@ -118,5 +118,42 @@
     }
    ]
   }
+ ],
+ "finas": [
+  {
+   "title": "P1 antiga · versão A",
+   "note": "Retificador com carga RL, microrrede da estação de recarga (ponte de Graetz, escolha de conversores), buck-boost.",
+   "file": "acion/prova-antiga-p1-a.pdf",
+   "link": "https://moodlepresencial.ufop.br/mod/resource/view.php?id=1287568",
+   "re": "P1 \\(versão A\\)"
+  },
+  {
+   "title": "P1 antiga · versão B",
+   "note": "Retificador de meia onda a tiristor, estação de recarga (retificador trifásico + buck), buck-boost.",
+   "file": "acion/prova-antiga-p1-b.pdf",
+   "link": "https://moodlepresencial.ufop.br/mod/resource/view.php?id=1302674",
+   "re": "P1 \\(versão B\\)"
+  },
+  {
+   "title": "P2 antiga · versão A",
+   "note": "Motor CC com semiconversor, conversor completo trifásico, chopper, malha fechada de velocidade.",
+   "file": "acion/prova-antiga-p2-a.pdf",
+   "link": "https://moodlepresencial.ufop.br/mod/resource/view.php?id=1305260",
+   "re": "P2 \\(versão A\\)"
+  },
+  {
+   "title": "P2 antiga · versão B",
+   "note": "Conversor completo trifásico, motor série, malha fechada de velocidade.",
+   "file": "acion/prova-antiga-p2-b.pdf",
+   "link": "https://moodlepresencial.ufop.br/mod/resource/view.php?id=1305261",
+   "re": "P2 \\(versão B\\)"
+  },
+  {
+   "title": "P3 antiga",
+   "note": "Inversor em meia ponte, circuito equivalente do MIT, controle por frequência.",
+   "file": "acion/prova-antiga-p3.pdf",
+   "link": "https://moodlepresencial.ufop.br/mod/resource/view.php?id=1309728",
+   "re": "Prova antiga P3"
+  }
  ]
 }

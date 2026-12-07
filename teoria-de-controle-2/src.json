@@ -33,23 +33,23 @@
 },
 "EE1": {
 "k": "L",
-"t": "sua Prova 2, questão 4"
+"t": "Prova antiga P2 (2024/2), igual à sua Prova 2, questão 4"
 },
 "EE2": {
 "k": "L",
-"t": "sua Prova 2, questão 3"
+"t": "Prova antiga P2 (2024/2), igual à sua Prova 2, questão 3"
 },
 "RE1": {
 "k": "L",
-"t": "sua Prova 2, questão 1"
+"t": "Prova antiga P2 (2024/2), igual à sua Prova 2, questão 1"
 },
 "RE2": {
 "k": "L",
-"t": "sua Prova 2, questão 1b"
+"t": "Prova antiga P2 (2024/2), igual à sua Prova 2, questão 1b"
 },
 "OB1": {
 "k": "L",
-"t": "sua Prova 2, questão 2"
+"t": "Prova antiga P2 (2024/2), igual à sua Prova 2, questão 2"
 },
 "RE3": {
 "k": "X",
@@ -57,6 +57,26 @@
 },
 "IN1": {
 "k": "L",
-"t": "sua Prova 2, questão 5"
+"t": "Prova antiga P2 (2024/2), igual à sua Prova 2, questão 5"
+},
+"Q51": {
+"k": "L",
+"t": "Prova antiga P2 (2025/1), questão 1"
+},
+"Q52": {
+"k": "L",
+"t": "Prova antiga P2 (2025/1), questão 2"
+},
+"Q53": {
+"k": "L",
+"t": "Prova antiga P2 (2025/1), questão 3"
+},
+"Q54": {
+"k": "A",
+"t": "Prova antiga P2 (2025/1), questão 4 (polos escolhidos aqui em 0,5)"
+},
+"Q55": {
+"k": "L",
+"t": "Prova antiga P2 (2025/1), questão 5"
 }
 }

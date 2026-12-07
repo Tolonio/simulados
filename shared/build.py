@@ -16,6 +16,16 @@ for k, _ in meta['provas']:
         why = json.load(open(wh))
         for t in D[k]['th']:
             if t['topic'] in why: t['why'] = why[t['topic']]
+import re
+for fi in meta.get('finas', []):
+    fi['qs'] = []
+    for k, _ in meta['provas']:
+        for x in D.get(k, {}).get('q', []):
+            m = x.get('src', {}).get('t', '')
+            if re.search(fi['re'], m):
+                n = re.search(r'quest[ãa]o\s*([\w]+)', m)
+                fi['qs'].append([k, x['id'], (f"Questão {n.group(1)}" if n else x['id']) + ' · ' + x['title']])
+    fi['qs'].sort(key=lambda z: z[2])
 s = json.dumps(D, ensure_ascii=False).replace('</', '<\\/')
 t = open(os.path.join(here, 'template.html')).read()
 for a, b in (('__TITLE__', meta['title']), ('__H1__', meta['h1']), ('__SUB__', meta['sub']), ('__ACC__', meta['acc']), ('__ACC2L__', meta['acc2'][0]), ('__ACC2D__', meta['acc2'][1]), ('__DATA__', s)):
