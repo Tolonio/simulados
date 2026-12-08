@@ -149,11 +149,23 @@
      "file": "res/resolucao-p3.pdf",
      "title": "Resolução · Lista P3",
      "desc": "62 páginas manuscritas, na ordem das listas."
+    },
+    {
+     "file": "res/prova-antiga-p3-2025-1.pdf",
+     "title": "Prova antiga P3 2025/1 (com resolução)",
+     "desc": "6 questões resolvidas à mão: flexão, excentricidade, pregos, deflexão, flambagem e torção.",
+     "private": true
     }
    ]
   }
  ],
  "finas": [
+  {
+   "title": "P3 2025/1",
+   "note": "Prova antiga com resolução manuscrita. Seção H, carga excêntrica, tábuas pregadas, balanço W460×74, flambagem b×2b, torção alumínio/latão.",
+   "file": "res/prova-antiga-p3-2025-1.pdf",
+   "re": "P3 2025/1"
+  },
   {
    "title": "P3 2026/1",
    "note": "Prova aplicada (o professor não publicou o PDF; as questões foram transcritas de fotos). Flexão, seção T, carga excêntrica, linha elástica, flambagem, torção, VQ/It e Mohr.",
