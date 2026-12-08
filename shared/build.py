@@ -1,5 +1,5 @@
 """Uso: python3 shared/build.py <pasta>. Junta meta.json, p*.json, th_*.json e why_*.json no template."""
-import json, sys, os
+import json, sys, os, re
 here = os.path.dirname(os.path.abspath(__file__))
 folder = sys.argv[1]
 meta = json.load(open(os.path.join(folder, 'meta.json')))
@@ -16,7 +16,51 @@ for k, _ in meta['provas']:
         why = json.load(open(wh))
         for t in D[k]['th']:
             if t['topic'] in why: t['why'] = why[t['topic']]
-import re
+
+# ---- fórmulas gerais e glossário de símbolos para a caixa de dica ----
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from symx import symbols, math_parts
+from glossario import ALL as GLOSS
+GL = GLOSS.get(os.path.basename(os.path.normpath(folder)), {})
+def keyset(latex_list):
+    out = []
+    for s in latex_list:
+        for b, sub in symbols(s):
+            k = b + ('_' + sub if sub else '')
+            if k not in out: out.append(k)
+    return out
+def look(k, topic):
+    for scope in (topic, '*'):
+        d = GL.get(scope, {})
+        if k in d: return d[k]
+    return None
+def tex(k):
+    b, _, sub = k.partition('_')
+    if not sub: return b
+    return b + '_{' + (sub if len(sub) <= 3 and sub.isascii() else '\\text{' + sub + '}') + '}'
+
+
+for k, _ in meta['provas']:
+    if k not in D: continue
+    th = {x['topic']: x for x in D[k].get('th', [])}
+    for x in D[k]['q']:
+        hm = [m for h in x['hint'] for m in math_parts(h)]
+        hs = set(keyset(hm))
+        cand = []
+        for fx in th.get(x['topic'], {}).get('f', []):
+            fs = keyset([fx[0]]); ov = len(hs & set(fs))
+            if ov >= (2 if len(hs) >= 3 else 1): cand.append((ov, fx[0]))
+        cand.sort(key=lambda z: -z[0])
+        x['fx'] = [c[1] for c in cand[:3]]
+        seen, gl = set(), []
+        for kk in keyset(hm + x['fx']) + [w for w in ('MF', 'MG') if any(re.search(r'\b' + w + r'\b', h) for h in x['hint'] + x['fx'])]:
+            m = look(kk, x['topic'])
+            if m is None and '_' in kk:
+                continue
+            if m and kk not in seen:
+                seen.add(kk); gl.append([tex(kk), m])
+        x['gl'] = gl
+
 for fi in meta.get('finas', []):
     fi['qs'] = []
     for k, _ in meta['provas']:
