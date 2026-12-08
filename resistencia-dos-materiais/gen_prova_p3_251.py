@@ -77,6 +77,9 @@ add(id="PA6", topic="torcao", title="Barra de alumínio e latão com trecho vaza
            T(r"(d) A maior é em AB: \(\mathbf{@x@\ MPa}\), mesmo com o menor torque, porque o diâmetro é bem menor", x=f(tAB, 2))],
     interp="Monte primeiro o diagrama de torque interno (800 → 2400 N·m). A tensão depende de T/J·c: o trecho fino AB, com 1/3 do torque, ainda é o mais solicitado. O vazado CD perde pouco J porque o material retirado está perto do centro.")
 
+IMG = ['PA1', 'PA2', 'PA3', 'PA4', 'PA5', 'PA6']
+for q in Q:
+    if q['id'] in IMG: q['fig'] = {'t': 'img', 'src': 'img/res/' + q['id'].lower() + '.jpg', 'cap': 'Figura da prova P3 2025/1', 'alt': 'Figura da questão ' + q['id']}
 p = os.path.join(here, 'p3.json')
 cur = [q for q in json.load(open(p)) if not q['id'].startswith('PA')]
 json.dump(cur + Q, open(p, 'w'), ensure_ascii=False)

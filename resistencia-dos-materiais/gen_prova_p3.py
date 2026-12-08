@@ -124,6 +124,9 @@ add(id="PV8", topic="tensoes", title="Tensões principais e τ máx (Mohr)",
            T(r"(d) \(\tau_{máx} = R = \mathbf{@r@\ MPa}\)", r=f(R, 2))],
     interp="Questão de Mohr direta: centro, raio, e o resto sai do círculo. Use 2τxy/(σx − σy), e não τxy/(σx − σy).")
 
+IMG = ['PV1', 'PV2', 'PV3', 'PV4', 'PV6', 'PV7']
+for q in Q:
+    if q['id'] in IMG: q['fig'] = {'t': 'img', 'src': 'img/res/' + q['id'].lower() + '.jpg', 'cap': 'Figura da prova P3 2026/1 (foto)', 'alt': 'Figura da questão ' + q['id']}
 p = os.path.join(here, 'p3.json')
 cur = [q for q in json.load(open(p)) if not q['id'].startswith('PV')]
 json.dump(cur + Q, open(p, 'w'), ensure_ascii=False)
