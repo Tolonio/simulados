@@ -244,6 +244,9 @@ def clean(o):
     if isinstance(o, (np.integer,)): return int(o)
     if isinstance(o, (np.floating,)): return float(o)
     return o
+IMGS = {'GR1': 'gr1', 'KT1': 'kt1', 'KT2': 'kt2', 'MD1': 'md1', 'GF1': 'gf1', 'BB1': 'bb1'}
+for q in P1 + P2:
+    if q['id'] in IMGS: q['fig'] = {'t': 'img', 'src': 'img/otim/' + IMGS[q['id']] + '.png', 'cap': 'Esboço feito a partir do enunciado (sem a resposta)', 'alt': 'Gráfico da questão ' + q['id']}
 P1, P2 = clean(P1), clean(P2)
 json.dump(P1, open(os.path.join(here, 'p1.json'), 'w'), ensure_ascii=False)
 json.dump(P2, open(os.path.join(here, 'p2.json'), 'w'), ensure_ascii=False)
