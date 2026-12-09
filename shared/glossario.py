@@ -99,4 +99,15 @@ TC3 = {
  },
  'nyquist': {'Z': 'polos de malha fechada no semiplano direito (tem que dar 0)', 'N': 'voltas do diagrama em torno de −1 (horário positivo)', 'P': 'polos de malha aberta no semiplano direito'},
 }
-ALL = {'resistencia-dos-materiais': RES, 'acionamentos-eletricos': ACION, 'teoria-de-controle-1': TC1, 'teoria-de-controle-2': TC2, 'teoria-de-controle-3': TC3}
+OTIM = {
+ '*': {
+  'x': 'vetor de variáveis de decisão', 'f': 'função objetivo', 'x_0': 'ponto inicial', 'x_k': 'ponto na iteração k', 'x_1': 'primeira variável (ou o ponto após 1 iteração)', 'x_2': 'segunda variável',
+  '\\nabla': 'gradiente (vetor de derivadas parciais)', '\\alpha': 'tamanho do passo (método do gradiente) ou parâmetro α do GRASP', 'H': 'Hessiana (matriz de derivadas segundas)',
+  'g_i': 'restrição i na forma g(x) ≤ 0', 'g': 'restrição na forma g(x) ≤ 0', '\\mu_i': 'multiplicador de KKT da restrição i (≥ 0)', '\\mu': 'multiplicador de KKT (≥ 0)', 'u': 'parâmetro de penalidade / multiplicador do corte',
+  'c': 'vetor de custos (coeficientes do objetivo)', 'A': 'matriz de coeficientes das restrições', 'b': 'lado direito das restrições (recursos)', 'B': 'matriz básica (colunas das variáveis básicas)',
+  'x_B': 'variáveis básicas', 'x_N': 'variáveis não básicas (= 0)', 's': 'variável de folga (ou solução, em heurísticas)', 'e': 'variável de excesso', 'z': 'valor da função objetivo',
+  'T': 'temperatura (Simulated Annealing)', '\\Delta': 'variação do custo ao ir para o vizinho', 'p_i': 'probabilidade de seleção do indivíduo i', 'f_i': 'aptidão (fitness) do indivíduo i',
+  'v_j': 'valor do item j', 'w_j': 'peso do item j', 'a_j': 'coeficiente da variável j na restrição', 'N': 'vizinhança',
+ },
+}
+ALL = {'otimizacao': OTIM, 'resistencia-dos-materiais': RES, 'acionamentos-eletricos': ACION, 'teoria-de-controle-1': TC1, 'teoria-de-controle-2': TC2, 'teoria-de-controle-3': TC3}

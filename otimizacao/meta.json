@@ -1,0 +1,133 @@
+{
+ "title": "BCC342 Simulado",
+ "h1": "Introdução à Otimização · Simulado",
+ "sub": "BCC342 · UFOP · Prof. Gladston Moreira · não linear, KKT, heurísticas e metaheurísticas (P1) · PL, Simplex e programação inteira (P2)",
+ "acc": "#b45309",
+ "acc2": [
+  "#fdf0e1",
+  "#3a2a14"
+ ],
+ "key": "bcc342score",
+ "start": "P2",
+ "provas": [
+  [
+   "P1",
+   "P1"
+  ],
+  [
+   "P2",
+   "P2"
+  ]
+ ],
+ "top": {
+  "nl": "Não linear irrestrita",
+  "kkt": "KKT e penalidades",
+  "heur": "Heurísticas",
+  "meta": "Metaheurísticas",
+  "modelo": "Modelagem e forma padrão",
+  "simplex": "Simplex",
+  "pli": "Programação inteira"
+ },
+ "materialLead": "Material do professor, publicado na página da disciplina (decom.ufop.br/moreira). Clique para abrir o PDF original.",
+ "material": [
+  {
+   "group": "Geral",
+   "items": [
+    {
+     "file": "otim/cronograma.pdf",
+     "title": "Plano e cronograma",
+     "desc": "P1 em 19/10 (não linear e heurísticas), P2 em 09/12 (PL, Simplex, inteira), exame especial 21/12. Média = 0,3P1 + 0,3P2 + 0,2TP + 0,2AC.",
+     "url": "http://www.decom.ufop.br/moreira/site_media/uploads/arquivos/BCC342_22.pdf"
+    },
+    {
+     "file": "otim/slides-1-introducao.pdf",
+     "title": "Slide 1: introdução à otimização",
+     "desc": "Definições, modelo geral, PL, PQ, PNL, métodos determinísticos × metaheurísticas.",
+     "url": "http://www.decom.ufop.br/moreira/site_media/uploads/arquivos/BCC342.pdf"
+    }
+   ]
+  },
+  {
+   "group": "P1 · Não linear e heurísticas",
+   "items": [
+    {
+     "file": "otim/slides-2-nao-linear.pdf",
+     "title": "Slide 2: otimização não linear",
+     "desc": "Convexidade, curvas de nível, gradiente, Newton, busca unidirecional, KKT, penalidade e barreira.",
+     "url": "http://www.decom.ufop.br/moreira/site_media/uploads/arquivos/BCC342_naolinear.pdf"
+    },
+    {
+     "file": "otim/slides-4-metaheuristicas.pdf",
+     "title": "Slide 4: heurísticas e metaheurísticas",
+     "desc": "Guloso (mochila, PCV), busca local, GRASP, ILS, VNS, VND.",
+     "url": "http://www.decom.ufop.br/moreira/site_media/uploads/arquivos/BCC342_meta.pdf"
+    },
+    {
+     "file": "otim/slides-3-metaheuristicas-populacionais.pdf",
+     "title": "Slide 3: metaheurísticas populacionais",
+     "desc": "Algoritmo genético (representação, seleção, cruzamento, mutação), PSO.",
+     "url": "http://www.decom.ufop.br/moreira/site_media/uploads/arquivos/BCC342_metapop.pdf"
+    },
+    {
+     "file": "otim/lista-1.pdf",
+     "title": "Lista 1",
+     "desc": "Gradiente, convexidade, mínimos, método do gradiente, KKT gráfico.",
+     "url": "http://www.decom.ufop.br/moreira/site_media/uploads/arquivos/lista.pdf"
+    }
+   ]
+  },
+  {
+   "group": "P2 · Programação linear e inteira",
+   "items": [
+    {
+     "file": "otim/slides-5-programacao-linear.pdf",
+     "title": "Slide 5: programação linear",
+     "desc": "Modelagem (mochila, dieta), forma padrão, pontos extremos, soluções básicas, Simplex.",
+     "url": "http://www.decom.ufop.br/moreira/site_media/uploads/arquivos/BCC342_pl.pdf"
+    },
+    {
+     "file": "otim/slides-6-programacao-inteira.pdf",
+     "title": "Slide 6: programação inteira",
+     "desc": "Branch-and-bound, planos de corte, desigualdades de Chvátal-Gomory, resolvedores.",
+     "url": "http://www.decom.ufop.br/moreira/site_media/uploads/arquivos/BCC342_pli.pdf"
+    },
+    {
+     "file": "otim/lista-2-simplex.pdf",
+     "title": "Lista 2: Simplex (turma do Prof. Pablo)",
+     "desc": "Seis PLs para resolver pelo Simplex tabular e conferir no Cplex. Estava na sua pasta Downloads.",
+     "private": true
+    },
+    {
+     "file": "otim/trabalho.pdf",
+     "title": "Trabalho prático (turma do Prof. Pablo)",
+     "desc": "Modelo de artigo do SBPO implementado em OPL/Cplex. Estava na sua pasta Downloads.",
+     "private": true
+    }
+   ]
+  },
+  {
+   "group": "Práticas (notebooks do professor)",
+   "items": [
+    {
+     "file": null,
+     "title": "Método do gradiente",
+     "desc": "Notebook Python no Colab.",
+     "url": "https://colab.research.google.com/drive/1JzXhIonDuZeeOni1FiWqcPmbLoww3Qwi"
+    },
+    {
+     "file": null,
+     "title": "Busca local",
+     "desc": "Notebook Python no Colab.",
+     "url": "https://colab.research.google.com/drive/1HyJWkULnB2ByrrOSZay-JOpNE8Mh9HUG"
+    },
+    {
+     "file": null,
+     "title": "Método Simplex",
+     "desc": "Notebook Python no Colab.",
+     "url": "https://colab.research.google.com/drive/17x0e6IukShEUbNGWTblDnM6xi3RjTolm"
+    }
+   ]
+  }
+ ],
+ "finas": []
+}

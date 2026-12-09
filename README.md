@@ -16,6 +16,7 @@ e **Material** (índice dos PDFs da disciplina; no executável os PDFs abrem com
 | CAT141 Teoria de Controle I (Ogata) | `teoria-de-controle-1/` | P1, P2 | 20 |
 | CAT183 Teoria de Controle II (controle digital) | `teoria-de-controle-2/` | P1, P2 | 15 |
 | CAT166 Teoria de Controle III (resposta em frequência e controle moderno) | `teoria-de-controle-3/` | P1, P2 | 16 |
+| BCC342 Introdução à Otimização | `otimizacao/` | P1, P2 | 23 |
 
 ## Site
 

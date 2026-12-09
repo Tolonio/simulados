@@ -1,0 +1,94 @@
+{
+"GR1": {
+"k": "L",
+"t": "Lista 1, questão 5"
+},
+"GR2": {
+"k": "L",
+"t": "Lista 1, questão 7"
+},
+"GR3": {
+"k": "X",
+"t": ""
+},
+"NW1": {
+"k": "X",
+"t": ""
+},
+"KT1": {
+"k": "L",
+"t": "Lista 1, questão 6"
+},
+"KT2": {
+"k": "L",
+"t": "Lista 1, questão 8"
+},
+"PN1": {
+"k": "X",
+"t": ""
+},
+"HE1": {
+"k": "L",
+"t": "exemplo da mochila dos slides 4 e 5"
+},
+"HE2": {
+"k": "X",
+"t": ""
+},
+"ME1": {
+"k": "X",
+"t": ""
+},
+"ME2": {
+"k": "X",
+"t": ""
+},
+"ME3": {
+"k": "X",
+"t": ""
+},
+"MD1": {
+"k": "L",
+"t": "problema da dieta, slides 5"
+},
+"FP1": {
+"k": "L",
+"t": "exemplo de forma padrão, slides 5"
+},
+"GF1": {
+"k": "L",
+"t": "Lista 2 (Simplex), item a"
+},
+"SX1": {
+"k": "L",
+"t": "Lista 2 (Simplex), item b"
+},
+"SX2": {
+"k": "L",
+"t": "Lista 2 (Simplex), item c"
+},
+"SX3": {
+"k": "L",
+"t": "Lista 2 (Simplex), item d"
+},
+"SX4": {
+"k": "L",
+"t": "Lista 2 (Simplex), item f"
+},
+"SX5": {
+"k": "X",
+"t": ""
+},
+"BB1": {
+"k": "L",
+"t": "exemplo de branch-and-bound dos slides 6"
+},
+"BB2": {
+"k": "L",
+"t": "exemplo de PLI dos slides 6"
+},
+"CG1": {
+"k": "X",
+"t": "mesma ideia dos cortes de Chvátal-Gomory dos slides 6"
+}
+}
