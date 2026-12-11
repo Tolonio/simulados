@@ -251,3 +251,35 @@ for k in ['p1', 'p2', 'p3']:
             q['steps'] = S[q['id']]
     json.dump(Q, open(p, 'w'), ensure_ascii=False)
 print('passos atualizados:', len(S))
+
+# ---------- fórmulas gerais completas (uma para cada item pedido) ----------
+FX = {
+ 'RT1': [r"V_m = \sqrt2\,V_s", r"V_{cc} = \dfrac{V_m}{\pi}", r"V_{rms} = \dfrac{V_m}{2}", r"P = \dfrac{V_{rms}^2}{R}", r"PIV = V_m"],
+ 'RT2': [r"V_m = \sqrt2\,V_s", r"V_{cc} = \dfrac{2V_m}{\pi}", r"I_{cc} = \dfrac{V_{cc}}{R}", r"I_D = \dfrac{I_{cc}}{2}", r"PIV = V_m"],
+ 'RT3': [r"V_{cc} = \dfrac{2V_m}{\pi},\quad I_{cc} = \dfrac{V_{cc}}{R}", r"V_2 = \dfrac{4V_m}{3\pi}\ \ (\text{amplitude da segunda harmônica})", r"Z_2 = \sqrt{R^2 + (2\omega L)^2}", r"I_2 = \dfrac{V_2}{\sqrt2\,Z_2}", r"I_{rms} = \sqrt{I_{cc}^2 + I_2^2}", r"P = I_{rms}^2R"],
+ 'RT4': [r"V_{cc} = \dfrac{V_m}{2\pi}(1 + \cos\alpha)", r"I_{cc} = \dfrac{V_{cc}}{R}"],
+ 'RT5': [r"V_{cc} = \dfrac{3\sqrt2\,V_L}{\pi} \approx 1{,}35\,V_L", r"PIV = \sqrt2\,V_L"],
+ 'RT6': [r"V_{cc} = \dfrac{3\sqrt3\,V_m}{\pi}\cos\alpha\ \ (V_m:\ \text{pico de fase})", r"\alpha = \arccos\dfrac{V_{cc}}{V_{cc,máx}}"],
+ 'CC1': [r"V_a = k\,V_s", r"L = \dfrac{V_a(V_s - V_a)}{f\,\Delta I\,V_s}", r"C = \dfrac{\Delta I}{8f\,\Delta V_c}"],
+ 'CC2': [r"\text{buck: } V_a = kV_s;\ \text{boost: } V_a = \dfrac{V_s}{1 - k};\ \text{buck-boost: } V_a = -\dfrac{kV_s}{1 - k}", r"G = \dfrac{V_a}{V_s}"],
+ 'CC3': [r"V_a = -V_s\dfrac{k}{1 - k},\quad I_a = \dfrac{|V_a|}{R}", r"\Delta V_c = \dfrac{I_a\,k}{f\,C}", r"\Delta I = \dfrac{V_s\,k}{f\,L}", r"I_L = \dfrac{I_a}{1 - k},\quad I_p = I_L + \dfrac{\Delta I}{2}", r"L_c = \dfrac{(1 - k)^2R}{2f}", r"C_c = \dfrac{k}{2fR}"],
+ 'MC1': [r"V_f = \dfrac{V_m}{\pi}(1 + \cos\alpha_f),\quad I_f = \dfrac{V_f}{R_f}", r"T_d = K_vI_fI_a", r"\omega = n\dfrac{2\pi}{60},\quad E_g = K_vI_f\,\omega", r"V_a = E_g + R_aI_a", r"V_a = \dfrac{V_m}{\pi}(1 + \cos\alpha_a)"],
+ 'MC2': [r"V = \dfrac{3\sqrt2\,V_L}{\pi}\cos\alpha,\quad I_f = \dfrac{V_f}{R_f}", r"T_d = \dfrac{P}{\omega} = K_vI_fI_a", r"E_g = K_vI_f\,\omega,\quad V_a = E_g + R_aI_a", r"\omega_0 = \dfrac{V_a - R_aI_{a0}}{K_vI_f},\quad n = \omega\dfrac{60}{2\pi}"],
+ 'MC3': [r"V_a = kV_s,\quad P_i = V_aI_a", r"I_s = kI_a,\quad R_{eq} = \dfrac{V_s}{I_s}", r"E_g = V_a - R_aI_a,\quad \omega = \dfrac{E_g}{K_vI_f}", r"T_d = K_vI_fI_a"],
+ 'MC4': [r"T_d = K_vI_a^2\ \ (\text{série: } I_f = I_a)", r"I_a = \sqrt{T_d/K_v}", r"\omega = \dfrac{V - R_mI_a}{K_vI_a}"],
+ 'MC5': [r"T_L = \dfrac{P}{\omega},\quad K_b = K_vI_f", r"\omega = \dfrac{K_2K_bV_r - R_mT_L}{R_mB + K_b^2 + K_1K_2K_b}", r"V_r = \dfrac{\omega\,(R_mB + K_b^2 + K_1K_2K_b)}{K_2K_b}\ \ (T_L = 0)"],
+ 'MC6': [r"E_g = V_a - R_aI_a", r"\omega = \dfrac{E_g}{K_vI_f},\quad n = \omega\dfrac{60}{2\pi}", r"T_d = K_vI_fI_a", r"P_d = E_gI_a = T_d\,\omega"],
+ 'IN1': [r"V_1 = \dfrac{4\,(V_s/2)}{\sqrt2\,\pi} = 0{,}45\,V_s", r"P_1 = \dfrac{V_1^2}{R}", r"I_p = \dfrac{V_s}{2R},\quad I_{méd} = \dfrac{I_p}{2},\quad I_{rms} = \dfrac{I_p}{\sqrt2}", r"V_{BR} = V_s", r"DHT = \dfrac{\sqrt{V_o^2 - V_1^2}}{V_1},\quad V_o = \dfrac{V_s}{2}"],
+ 'IN2': [r"V_o = V_s", r"V_1 = \dfrac{4V_s}{\sqrt2\,\pi} = 0{,}9\,V_s", r"P = \dfrac{V_o^2}{R}", r"DHT = \dfrac{\sqrt{V_o^2 - V_1^2}}{V_1}"],
+ 'IN3': [r"V_L = \sqrt{\tfrac23}\,V_s = 0{,}8165\,V_s", r"V_{L1} = \dfrac{4V_s}{\sqrt2\,\pi}\cos30° = 0{,}7797\,V_s", r"V_p = \dfrac{V_L}{\sqrt3}"],
+ 'MI1': [r"n_s = \dfrac{120f}{p}", r"\omega_s = n_s\dfrac{2\pi}{60}", r"s = \dfrac{n_s - n}{n_s}", r"f_r = s\,f"],
+ 'MI2': [r"V_s = \dfrac{V_L}{\sqrt3}\ (\text{fase, Y}),\quad n_s = \dfrac{120f}{p},\quad \omega_s = n_s\dfrac{2\pi}{60}", r"s = \dfrac{n_s - n}{n_s}", r"\bar I_r = \dfrac{V_s}{(R_s + R_r'/s) + j(X_s + X_r')},\quad \bar I_m = \dfrac{V_s}{jX_m},\quad \bar I_i = \bar I_r + \bar I_m", r"FP = \cos\phi\ \ (\phi = \text{ângulo de } \bar I_i)", r"P_i = 3V_sI_i\cos\phi", r"P_g = 3I_r^2\dfrac{R_r'}{s}", r"T_d = \dfrac{P_g}{\omega_s}"],
+ 'MI3': [r"P_{ru} = s\,P_g", r"P_{su} = 3I_r^2R_s", r"P_o = P_g - P_{ru} - P_{vazio},\quad \eta = \dfrac{P_o}{P_i}", r"T_s = \dfrac{3I_{rs}^2R_r'}{\omega_s},\quad I_{rs} = \dfrac{V_s}{|(R_s + R_r') + j(X_s + X_r')|}", r"s_m = \dfrac{R_r'}{\sqrt{R_s^2 + (X_s + X_r')^2}}", r"T_{mm} = \dfrac{3V_s^2}{2\omega_s\left[R_s + \sqrt{R_s^2 + (X_s + X_r')^2}\right]}"],
+ 'MI4': [r"\dfrac{V}{f} = \text{constante}", r"n_s = \dfrac{120f}{p}", r"T_m \approx \dfrac{3V^2}{2\omega_s(X_s + X_r')}\ \ (R_s \approx 0)"],
+}
+for k in ['p1', 'p2', 'p3']:
+    p = os.path.join(here, k + '.json'); Q = json.load(open(p))
+    for q in Q:
+        if q['id'] in FX: q['fx'] = FX[q['id']]
+    json.dump(Q, open(p, 'w'), ensure_ascii=False)
+print('fórmulas gerais:', len(FX))

@@ -51,7 +51,8 @@ for k, _ in meta['provas']:
             fs = keyset([fx[0]]); ov = len(hs & set(fs))
             if ov >= (2 if len(hs) >= 3 else 1): cand.append((ov, fx[0]))
         cand.sort(key=lambda z: -z[0])
-        x['fx'] = [c[1] for c in cand[:3]]
+        if not x.get('fx'):
+            x['fx'] = [c[1] for c in cand[:5]]
         seen, gl = set(), []
         for kk in keyset(hm + x['fx']) + [w for w in ('MF', 'MG') if any(re.search(r'\b' + w + r'\b', h) for h in x['hint'] + x['fx'])]:
             m = look(kk, x['topic'])
