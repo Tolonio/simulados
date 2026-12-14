@@ -70,7 +70,7 @@ TC1 = {
   'K_cr': 'ganho crítico (oscilação sustentada)', 'P_cr': 'período da oscilação crítica (s)', '\\sigma_a': 'centroide das assíntotas', '\\theta_a': 'ângulo das assíntotas',
   'm': 'massa (kg)', 'b': 'coeficiente de atrito viscoso (N·s/m)', 'k': 'constante da mola (N/m)', 'R': 'resistência (Ω) ou referência', 'C': 'capacitância (F) ou saída', 'L': 'indutância (H)',
   'a_0': 'termo independente do polinômio característico', 'e_degrau': 'erro em regime para degrau', 'e_rampa': 'erro em regime para rampa',
-  '\\beta': 'fator do compensador de atraso (relação zero/polo)', 'z': 'zero', 'p': 'polo',
+  '\\beta': 'fator do compensador de atraso (relação zero/polo)', 'K_c': 'ganho do compensador (multiplica o ganho da planta)', '\\alpha': 'fator do avanço (α < 1)', 'z': 'zero', 'p': 'polo',
  },
  'erro': {'K_p': 'constante de erro de posição = lim G(s) com s → 0'},
 }

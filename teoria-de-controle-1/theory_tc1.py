@@ -42,7 +42,32 @@ P1 = [
   "interp": ["Cada integrador na malha 'lembra' o erro passado e só para quando ele zera.", "Erro e estabilidade brigam: ganho alto reduz erro mas aproxima da instabilidade."],
   "traps": ["Aplicar valor final em sistema instável.", "Calcular K_v com a FTMF em vez da FTMA."]}]
 
-P2 = [
+KS = {"topic": "ks", "title": "Resumão: todos os K (o que é cada um)",
+  "intro": "Na P2 aparecem vários K com nomes parecidos. Antes de calcular, pergunte: este K é <b>ganho de alguém</b> (planta, compensador, PID) ou é uma <b>constante de erro</b> (K_p, K_v, K_a, que se calcula com s → 0)? Quando aparece um produto como K·z ou K·K_c, é porque dois ganhos se multiplicaram na mesma malha.",
+  "f": [[r"G(s) = K\,\dfrac{N(s)}{D(s)}", "<b>K (da planta ou do LGR)</b>: o ganho que varia de 0 a ∞ quando você desenha o LGR. Sai da condição de módulo: K = Π dist. aos polos / Π dist. aos zeros."],
+        [r"G_c(s) = K_c\,\dfrac{s+z}{s+p}", "<b>K_c</b>: ganho do compensador (avanço ou atraso). z e p são as posições do zero e do polo (ficam em −z e −p)."],
+        [r"|K_c\,G_c'(s_d)\,G(s_d)| = 1", "Ganho da malha = produto de todos os ganhos em série. Se a planta já tem número (ex.: G = 4/[s(s+2)]), o módulo dá o produto 4K_c, e você divide: no CP1, 4K_c = 16 ⇒ K_c = 4."],
+        [r"K_p = \lim_{s\to0}G_cG,\quad K_v = \lim_{s\to0}s\,G_cG,\quad K_a = \lim_{s\to0}s^2G_cG", "<b>Constantes de erro</b> (não são ganhos de controlador!): erro ao degrau 1/(1+K_p), à rampa 1/K_v, à parábola 1/K_a. Use a FTMA inteira, com o compensador."],
+        [r"K_p^{novo} = K\cdot\dfrac{z}{p}\cdot K_p^{planta}", "Por isso aparece K·z: no Ex. 12, G_cG = K(s+z)/[(s+p)(s+2)(s+3)] ⇒ K_p = Kz/(6p) = 9 ⇒ <b>Kz = 54p</b>. O atraso multiplica a constante de erro por z/p = β."],
+        [r"G_c = K_p + \dfrac{K_i}{s} + K_d\,s", "<b>PID paralelo</b>: K_p ganho proporcional, K_i ganho integral, K_d ganho derivativo. Atenção: este K_p é outro K_p (mesmo símbolo da constante de erro)."],
+        [r"G_c = K_p\left(1 + \dfrac{1}{T_is} + T_ds\right)\ \Rightarrow\ K_i = \dfrac{K_p}{T_i},\ K_d = K_pT_d", "<b>PID padrão (Ogata, Ziegler-Nichols)</b>: T_i tempo integral, T_d tempo derivativo. Para passar para a forma paralela, multiplique por K_p."],
+        [r"G_c = \dfrac{K(s+z_1)(s+z_2)}{s}\ \Rightarrow\ K_d = K,\ K_p = K(z_1+z_2),\ K_i = K\,z_1z_2", "<b>PID na forma de polos e zeros</b> (a do LGR). Daí saem os produtos K·z: expanda o numerador e compare: K s² + K(z₁+z₂)s + Kz₁z₂, dividido por s."],
+        [r"\text{PI: } \dfrac{K(s+z)}{s} \Rightarrow K_p = K,\ K_i = Kz \qquad \text{PD: } K(s+z) \Rightarrow K_d = K,\ K_p = Kz", "Mesma ideia para PI e PD: o zero fica em −K_i/K_p (PI) ou em −K_p/K_d (PD)."],
+        [r"s(s^2+5s+6) + K_ds^2 + K_ps + K_i = 0", "Na equação característica cada K vira coeficiente de uma potência de s: K_d soma no s², K_p no s¹, K_i é o termo independente. É assim que você comparou coeficientes no Ex. 12."],
+        [r"K_{cr},\ P_{cr}:\ K_p = 0{,}6K_{cr},\ T_i = 0{,}5P_{cr},\ T_d = 0{,}125P_{cr}", "<b>K_cr</b>: ganho P que deixa a malha no limite (oscilação sustentada), sai do Routh. Z-N usa K_cr e P_cr para dar K_p, T_i, T_d."],
+        [r"G_c = K_c\,\alpha\dfrac{Ts+1}{\alpha Ts+1} = K_c\dfrac{s+1/T}{s+1/(\alpha T)}", "Avanço na forma do Ogata: α < 1 (atraso: β > 1). As duas formas são a mesma coisa; muda só onde o ganho fica escrito."]],
+  "interp": ["Como identificar: se a conta tem s → 0, é constante de erro (K_p, K_v, K_a). Se o K multiplica a função do controlador, é ganho (K, K_c, K_p/K_i/K_d do PID).",
+             "Produto K·z, K·K_c, K·z₁z₂: é ganho vezes posição de zero (ou ganho vezes ganho). Não separe: muitas vezes a equação só determina o produto, e o outro valor sai de outra equação.",
+             "Quantas incógnitas × quantas equações: no PID por comparação de coeficientes são 4 incógnitas (K_p, K_i, K_d e o 3º polo a) para 3 equações. Você escolhe uma livremente."],
+  "traps": ["Usar o K_p do PID na fórmula do erro 1/(1+K_p): são coisas diferentes.",
+            "Esquecer o ganho que já vem na planta (o 4 de 4/[s(s+2)], o 1,06 do CP2) ao aplicar a condição de módulo ou ao calcular K_v.",
+            "Na forma padrão do PID, K_i = K_p/T_i (dividir), não K_p·T_i.",
+            "Calcular K_p ou K_v só com G, sem o compensador."]}
+KS_WHY = ["Todo ganho em série se multiplica: se o compensador tem K_c e a planta tem K, a malha enxerga só o produto K_cK. É por isso que a condição de módulo devolve um produto e você precisa dividir pelo ganho que já estava na planta.",
+          "Os K do PID são só os coeficientes do numerador do controlador. Escrevendo \\(G_c = (K_ds^2 + K_ps + K_i)/s\\), as raízes do numerador são os zeros do PID. Se você escreve o mesmo numerador fatorado, \\(K(s+z_1)(s+z_2)\\), e expande, os coeficientes ficam K, K(z₁+z₂) e Kz₁z₂. Daí vêm os produtos K·z e K·z₁z₂ que aparecem nas contas.",
+          "Já K_p, K_v e K_a (constantes de erro) olham só para s → 0, ou seja, para o ganho em baixa frequência da malha inteira. Elas dizem quanto erro sobra em regime, não descrevem o controlador. O nome K_p repetido é coincidência histórica: 'p' de posição (erro) e 'p' de proporcional (PID)."]
+
+P2 = [KS,
  {"topic": "lgr", "title": "Lugar geométrico das raízes (LGR)",
   "intro": "O LGR mostra por onde andam os polos de malha fechada quando o ganho K vai de 0 a ∞. Começa nos polos de malha aberta e termina nos zeros (ou no infinito).",
   "f": [[r"\angle G(s)H(s) = \pm180°(2k+1)", "Condição de ângulo: define a curva."],
@@ -87,6 +112,7 @@ WHY1 = {
           "Por que o integrador zera o erro? Se sobrasse erro constante, a saída do integrador cresceria para sempre e o sistema não estaria em regime. A única forma de chegar ao repouso é com erro zero. Cada integrador extra repete o argumento para uma entrada de grau maior (rampa, parábola).",
           "\\(K_p, K_v, K_a\\) medem o 'ganho de baixa frequência' que a malha tem contra cada tipo de entrada: quanto maior, menor o erro."]}
 WHY2 = {
+ "ks": KS_WHY,
  "lgr": ["Todo ponto s que seja polo de malha fechada satisfaz \\(KG(s)H(s) = -1\\). Um número complexo igual a −1 tem módulo 1 e ângulo 180°. Como K é real e positivo, só o ângulo restringe onde s pode estar (a curva), e o módulo diz qual K leva até lá.",
          "O ângulo de G(s) num ponto é a soma dos ângulos dos vetores que vão dos zeros até s menos a soma dos que vão dos polos até s. Por isso o LGR é um problema de geometria: régua e transferidor bastam.",
          "Quando K → ∞, para KG = −1 é preciso G → 0, o que acontece nos zeros ou no infinito. Os ramos que vão ao infinito seguem as assíntotas, que de longe enxergam todos os polos e zeros 'concentrados' no centroide σa."],
