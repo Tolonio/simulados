@@ -350,7 +350,7 @@ function theory(){
 function why(){
   const ps = S.prova==='G' ? PK : [S.prova]; const T = ps.flatMap(p => D[p]?.th||[]).filter(t=>t.why);
   if(!T.length) return `<div class="card empty">Ainda não há explicações para esta prova.</div>`;
-  return `<p class="lead">De onde as fórmulas vêm e o que acontece fisicamente. Leia antes de decorar: entendendo o caminho, você reconstrói a fórmula na prova.</p><nav class="toc">${T.map((t,i)=>`<a href="#w${i}">${esc(t.title)}</a>`).join('')}</nav><div class="th">${T.map((t,i)=>`<section class="card why" id="w${i}"><h2>${esc(t.title)}</h2>${t.why.map(x=>`<p>${x}</p>`).join('')}</section>`).join('')}</div>`;
+  return `<p class="lead">De onde as fórmulas vêm e o que acontece fisicamente. Leia antes de decorar: entendendo o caminho, você reconstrói a fórmula na prova.</p><nav class="toc">${T.map((t,i)=>`<a href="#w${i}">${esc(t.title)}</a>`).join('')}</nav><div class="th">${T.map((t,i)=>`<section class="card why" id="w${i}"><h2>${esc(t.title)}</h2>${t.why.map(x=>typeof x==='string'?`<p>${x}</p>`:fig(x)).join('')}</section>`).join('')}</div>`;
 }
 /* ---------- material ---------- */
 function finas(){

@@ -234,6 +234,58 @@ p.pole(pk); p.pole(complex(-1, -1)); p.pole(complex(1, 0)); p.zero(complex(2, 0)
 p.point(complex(r[0], 0), "−1,08", color=RED, dy=16, dx=-16); p.point(complex(r[1], 0), "0,57", color=RED, dy=16, dx=-10)
 P2[-1]["sfig"] = [fig(p.svg(), "Vetores do zero duplo (161,6°), do polo em 1 (153,4°) e do polo conjugado (90°) até −1 + j. Os ramos saem dos polos complexos, descem ao eixo real e acabam no zero duplo em +2, no semiplano direito.")]
 
+
+# ---------------- Realocar polos: planta com polo duplo ----------------
+sd = complex(-2, 2)
+ad = deg(cmath.phase(sd + 1)); rd = abs(sd + 1)
+phi = -180 + 2 * ad
+zpd = 2 + 2 / math.tan(math.radians(phi)); Kpd = rd ** 2 / abs(sd + zpd)
+tp = 180 - ad - 0  # ângulo que o polo do avanço precisa: -ad - tp = -180 -> tp = 180 - ad
+tp = 180 - ad
+plead = 2 + 2 / math.tan(math.radians(tp)); Kl = rd * abs(sd + plead)
+P2.append(dict(id="RP1", topic="compensadores", title="Realocar os polos: planta com polo duplo", fig=None,
+    text=r"A planta \(G(s) = \dfrac{1}{(s+1)^2}\) tem um <b>polo duplo</b> em −1. Com controle P os polos de malha fechada só andam na vertical σ = −1. Quer-se realocá-los para \(s_d = -2 \pm j2\) (\(\zeta = 0{,}707\), \(\omega_n = 2{,}83\)). Determine (a) o ângulo do vetor de UM dos polos em −1 até \(s_d\), (b) o ângulo total \(\angle G(s_d)\), (c) a deficiência angular \(\phi\), (d) o zero z de um PD \(G_c = K(s+z)\) que realoca os polos em \(s_d\), (e) o K desse PD. Outra opção: um avanço \(G_c = K_c\dfrac{s+1}{s+p}\) cujo zero cancela um dos polos em −1. Determine (f) p e (g) \(K_c\).",
+    hint=[r"Polo duplo = dois polos no mesmo lugar: o vetor é o mesmo e o ângulo <b>conta duas vezes</b>",
+          r"Pol(Δx; Δy) com Δx = −2 − (−1) = −1 e Δy = 2 − 0 = 2",
+          r"\(\phi = -180° - \angle G(s_d)\); no PD o zero dá todo o φ: \(z = \sigma + \omega_d/\tan\phi\)",
+          r"Módulo: \(K = \dfrac{|s_d+1|^2}{|s_d+z|}\)",
+          r"Avanço com zero em −1: sobra 1 polo em −1; o polo novo precisa de \(\theta_p = 180° - 116{,}57°\)"],
+    parts=[{"lab": "(a) θ de 1 polo", "unit": "°", "v": ad}, {"lab": "(b) ∠G(s_d)", "unit": "°", "v": -2 * ad}, {"lab": "(c) φ", "unit": "°", "v": phi},
+           {"lab": "(d) z do PD", "unit": "", "v": zpd}, {"lab": "(e) K do PD", "unit": "", "v": Kpd}, {"lab": "(f) p do avanço", "unit": "", "v": plead}, {"lab": "(g) K_c", "unit": "", "v": Kl}],
+    steps=[rf"Vetor de −1 até \(s_d\): \(\Delta x = -2 - (-1) = -1\), \(\Delta y = 2\). <b>Pol(−1; 2)</b> ⇒ \(r = \sqrt5 = {f(rd,3)}\), \(\theta = \mathbf{{{f(ad,2)}°}}\) (a). Δx negativo: o polo está à direita de \(s_d\), por isso o ângulo passa de 90°",
+           rf"(b) O polo é duplo: são dois vetores iguais, um em cima do outro. Cada um tira \({f(ad,2)}°\): \(\angle G = -2\cdot{f(ad,2)}° = \mathbf{{{f(-2*ad,2)}°}}\)",
+           rf"(c) \(\phi = -180° - ({f(-2*ad,2)}°) = \mathbf{{+{f(phi,2)}°}}\): falta ângulo positivo ⇒ zero (PD ou avanço)",
+           rf"(d) PD: o zero sozinho dá os \({f(phi,2)}°\). \(\tan{f(phi,2)}° = {f(math.tan(math.radians(phi)),4)} = \dfrac{{\omega_d}}{{z - \sigma}} = \dfrac{{2}}{{z - 2}}\) ⇒ \(z = 2 + 2/{f(math.tan(math.radians(phi)),4)} = \mathbf{{{f(zpd,2)}}}\). Confira: <b>Pol(1,5; 2)</b> = \((2{{,}}5;\ {f(phi,2)}°)\) ✓",
+           rf"(e) Módulo: \(K = \dfrac{{|s_d+1|\cdot|s_d+1|}}{{|s_d+{f(zpd,1)}|}} = \dfrac{{\sqrt5\cdot\sqrt5}}{{2{{,}}5}} = \mathbf{{{f(Kpd,2)}}}\). Confira: \((s+1)^2 + 2(s+3{{,}}5) = s^2 + 4s + 8\) ⇒ polos \(-2 \pm j2\) ✓",
+           rf"Avanço com zero em −1: o zero cancela UM dos polos. Sobra \(\dfrac{{K_c}}{{(s+1)(s+p)}}\). O polo que sobrou dá \(-{f(ad,2)}°\); o novo polo precisa dar \(\theta_p = 180° - {f(ad,2)}° = {f(tp,2)}°\)",
+           rf"(f) \(\tan{f(tp,2)}° = 2 = \dfrac{{2}}{{p - 2}}\) ⇒ \(p = \mathbf{{{f(plead,2)}}}\). Confira: <b>Pol(1; 2)</b> = \((\sqrt5;\ {f(tp,2)}°)\) ✓",
+           rf"(g) \(K_c = |s_d+1|\cdot|s_d+3| = \sqrt5\cdot\sqrt5 = \mathbf{{{f(Kl,2)}}}\). Confira: \((s+1)(s+3) + 5 = s^2 + 4s + 8\) ✓"],
+    interp="Realocar polos = escolher onde você quer os polos de malha fechada (s_d) e mudar a soma de ângulos até s_d entrar no LGR. Com polo duplo, o mesmo vetor aparece duas vezes: o ângulo e a distância contam em dobro. Repare que o PD e o avanço levam aos mesmos polos −2 ± j2, por caminhos diferentes."))
+p = Plane((-4.5, 0.6), (-0.6, 3), title="1) O polo duplo vê s_d a 116,6° (duas vezes)", grid=1)
+p.vector(complex(-1, 0), sd, color=BLUE, label="2 × 116,6°", lab_dx=4, lab_at=0.55, arc_r=22)
+p.vector(complex(-1, 0), sd, color=BLUE, arc=False)
+p.line(complex(-1, 0), complex(-2, 0), color=ORANGE, w=2.4); p.line(complex(-2, 0), sd, color=GREEN, w=2.4)
+p.text(complex(-1.5, -0.35), "Δx = −1", color=ORANGE, weight=700); p.text(complex(-2.45, 1), "Δy = 2", color=GREEN, weight=700, anchor="end")
+p.point(sd, "s_d = −2 + j2", dx=8)
+p.pole(complex(-1, 0)); p.text(complex(-1, 0.28), "×2", weight=700)
+f1 = fig(p.svg(), "Pol(−1; 2) = (√5; 116,6°). O polo é duplo, então são DOIS vetores iguais sobrepostos: ∠G = −2·116,6° = −233,1°. Faltam +53,1° para chegar em −180°.")
+p = Plane((-4.5, 0.6), (-0.6, 3), title="2) PD: o zero em −3,5 dá os 53,1°", grid=1)
+p.vector(complex(-1, 0), sd, color=BLUE, label="2 × 116,6°", lab_dx=6, lab_at=0.6, arc_r=16)
+p.vector(complex(-zpd, 0), sd, color=ORANGE, label="+53,1°", lab_dx=-62, lab_at=0.45, arc_r=18)
+p.point(sd, "s_d", dx=8); p.pole(complex(-1, 0)); p.text(complex(-1, 0.28), "×2", weight=700); p.zero(complex(-zpd, 0), color=ORANGE)
+f2 = fig(p.svg(), "Total: +53,1° − 2·116,6° = −180° ✓. O zero fica onde a seta dele faz 53,1° com o eixo real: z = 2 + 2/tan 53,1° = 3,5.")
+p = Plane((-7, 1), (-3.5, 3.5), title="3) LGR: só P (cinza) × com PD (cor)", grid=1)
+p.locus([1], [1, 2, 1], kmax=100, color=GRAY)
+p.locus([1, zpd], [1, 2, 1], kmax=300)
+p.point(sd, "s_d", dx=8); p.point(sd.conjugate()); p.pole(complex(-1, 0)); p.text(complex(-1, 0.35), "×2", weight=700); p.zero(complex(-zpd, 0))
+f3 = fig(p.svg(), "Só com P os polos sobem na vertical σ = −1 e nunca chegam em −2 ± j2. O zero do PD entorta o LGR num círculo que passa por s_d: os polos foram realocados.")
+t = np.linspace(0, 6, 400)
+_, y0 = signal.step(([1], [1, 2, 2]), T=t)
+_, y1 = signal.step(([Kpd, Kpd * zpd], [1, 4, 8]), T=t); _, y2 = signal.step(([Kl], [1, 4, 8]), T=t)
+f4 = fig(response([(t, y1, RED, "PD"), (t, y2, BLUE, "avanço"), (t, y0, GRAY, "só P (K = 1)")], 6, (0, 1.2), title="4) Degrau em malha fechada"),
+         "PD e avanço têm os mesmos polos −2 ± j2 e acomodam em cerca de 2 s, contra 4 s do P. Nenhum chega em 1: não há integrador, então sobra erro ao degrau (PD para em 0,875, avanço em 0,625, P em 0,5). Para zerar esse erro, acrescente um atraso ou um I.")
+P2[-1]["sfig"] = [f1, f2, f3, f4]
+
 import re
 def _fix(t):
     return re.sub(r"\\\((.*?)\\\)", lambda m: "\\(" + re.sub(r"(\d),(\d)", r"\1{,}\2", m.group(1)) + "\\)", t)
