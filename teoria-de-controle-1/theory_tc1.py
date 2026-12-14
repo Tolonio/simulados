@@ -153,6 +153,23 @@ _r.text(complex(-1.7, 0.55), "Pol: 123,7°", color=_RED, weight=700)
 _r.text(complex(0, -0.55), "arctan(3/2) = 56,3° · arctan(3/−2) = −56,3° ✗", size=11)
 QUADFIG = _fig(_r.svg(), "As duas setas têm |y/x| = 1,5. O arctan só vê a razão e dá −56,3° para a seta vermelha, que na verdade aponta para cima e para a esquerda (123,7°). O Pol olha o sinal de x e de y separados e acerta.")
 
+_g = _Plane((-3.4, 3.4), (-3.2, 3.2), title="Os 4 quadrantes: onde a seta aponta → faixa do θ")
+for _x, _y, _c, _lab in ((1.8, 1.9, "#1d7a4a", "1º: 0° a 90°"), (-1.8, 1.9, _RED, "2º: 90° a 180°"), (-1.8, -1.9, "#8a5cc2", "3º: −90° a −180°"), (1.8, -1.9, "#d9822b", "4º: 0° a −90°")):
+    _g.vector(0, complex(_x, _y), color=_c, arc=False)
+    _g.text(complex(_x, _y + (0.45 if _y > 0 else -0.6)), _lab, color=_c, weight=700, size=12)
+_g.text(complex(1.6, 0.35), "Δx > 0, Δy > 0", color="#1d7a4a", size=11); _g.text(complex(-1.6, 0.35), "Δx < 0, Δy > 0", color=_RED, size=11)
+_g.text(complex(-1.6, -0.55), "Δx < 0, Δy < 0", color="#8a5cc2", size=11); _g.text(complex(1.6, -0.55), "Δx > 0, Δy < 0", color="#d9822b", size=11)
+QUADS = _fig(_g.svg(), "O θ do Pol é medido a partir do semieixo real positivo (direita), girando no sentido anti-horário. Seta para cima e para a direita: 1º quadrante. Para cima e para a esquerda: 2º. Para baixo dá ângulo negativo (3º e 4º).")
+
+_h = _Plane((-4.5, 1.2), (-0.8, 4), title="No LGR: polo à esquerda (1º) × à direita (2º) de s_d")
+_sdq = complex(-2, 2 * _m.sqrt(3))
+_h.vector(complex(-4, 0), _sdq, color="#1d7a4a", arc_r=20)
+_h.text(complex(-4.3, 2.3), "1º quadrante: 60°", color="#1d7a4a", anchor="start", weight=700)
+_h.vector(0, _sdq, color=_RED, label="2º quadrante: 120°", lab_dx=8, lab_at=0.45, arc_r=20)
+_h.vector(complex(-2, 0), _sdq, color=_BLUE, label="90°", lab_dx=-2, lab_at=0.3, arc_r=14)
+_h.point(_sdq, "s_d", dx=8); _h.pole(complex(-4, 0)); _h.pole(0); _h.pole(complex(-2, 0))
+QLGR = _fig(_h.svg(), "Polo em −4 (à esquerda de s_d): a seta vai para a direita e para cima, 1º quadrante, 60°. Polo em 0 (à direita): a seta vai para a esquerda, 2º quadrante, 120°. Polo bem embaixo (−2): 90° exatos.")
+
 CALC = {"topic": "calc", "title": "Calculadora: Pol e Rec (o atalho para ângulos e distâncias)",
   "intro": "Pense em cada polo e zero ligado ao ponto s_d por uma <b>seta</b>. Para saber se s_d está no LGR e qual K leva até lá, você precisa de duas coisas de cada seta: o <b>tamanho</b> dela (r) e a <b>direção</b> para onde ela aponta (θ, medido a partir do eixo real positivo, no sentido anti-horário). Pol(Δx; Δy) faz exatamente isso: você diz quanto a seta anda na horizontal (Δx) e na vertical (Δy), e ele devolve tamanho e direção. É como trocar 'ande 2 casas para a esquerda e 3 para cima' por 'ande 3,6 casas na direção de 123,7°'. Rec faz o caminho contrário.",
   "f": [[r"\begin{gathered}\text{Pol}(x;\,y) \Rightarrow r = \sqrt{x^2 + y^2}\\ \theta = \operatorname{atan2}(y,\,x)\in(-180°,\,180°]\end{gathered}", "O θ do Pol considera os sinais de x e y, então cai no quadrante certo. O arctan(y/x) sozinho só devolve entre −90° e 90°."],
@@ -166,8 +183,13 @@ CALC = {"topic": "calc", "title": "Calculadora: Pol e Rec (o atalho para ângulo
             "Digite Pol(Δx, Δy) e =. Na maioria das Casio científicas (fx-82/fx-991) o Pol fica em SHIFT + a tecla de soma e o Rec em SHIFT + a tecla de subtração; a vírgula entre os dois números é SHIFT + ). O visor mostra r e θ.",
             "Nas Casio, r e θ também ficam guardados nas memórias X e Y (RCL X, RCL Y): dá para somar ângulos sem redigitar.",
             "Anote r e θ numa tabela (polo/zero, Δx, Δy, r, θ). Ângulo: Σθ dos zeros − Σθ dos polos. Módulo: produto dos r.",
-            "Exemplo (CP1): polo 0 → Pol(−2; 3,464) = (4; 120°). Polo −2 → Pol(0; 3,464) = (3,464; 90°). ∠G = −210°."],
-  "figs": [POLFIG, QUADFIG],
+            "Exemplo (CP1): polo 0 → Pol(−2; 3,464) = (4; 120°). Polo −2 → Pol(0; 3,464) = (3,464; 90°). ∠G = −210°.",
+            "<b>Quadrantes, como ler o θ:</b> olhe só os sinais de Δx e Δy. <b>1º quadrante</b> (Δx > 0, Δy > 0): θ entre 0° e 90°. No LGR é o polo ou zero que está <b>à esquerda e abaixo</b> de s_d. Aqui o arctan(Δy/Δx) comum já dá certo.",
+            "<b>2º quadrante</b> (Δx < 0, Δy > 0): θ entre 90° e 180°. É o polo ou zero que está <b>à direita</b> de s_d, como a origem. O arctan comum erra (dá negativo); o certo é θ = 180° − arctan(|Δy/Δx|), e o Pol já faz isso. Ex.: Pol(−2; 3,464) = 120° = 180° − 60°.",
+            "<b>Δx = 0</b>: o polo está bem embaixo de s_d, θ = 90°. <b>Δy = 0</b> com Δx > 0: θ = 0° (um polo real à esquerda, visto de um ponto do eixo real).",
+            "<b>3º e 4º quadrantes</b> (Δy < 0): a seta aponta para baixo, θ negativo (4º: 0° a −90°, seta para a direita; 3º: −90° a −180°, seta para a esquerda). Só aparecem quando o polo ou zero está <b>acima</b> de s_d, por exemplo no ângulo de partida, medindo do polo de cima até o de baixo. Somar 360° não muda nada: −90° e 270° são a mesma direção.",
+            "<b>Como interpretar no LGR:</b> cada polo à direita de s_d (2º quadrante) tira MAIS de 90°; cada polo à esquerda (1º) tira MENOS de 90°. Por isso polos perto da origem 'gastam' muito ângulo, e é aí que entra o zero do avanço ou do PD: um zero à esquerda (1º quadrante) devolve ângulo positivo. Para s_d estar no LGR, a conta tem que fechar em ±180°."],
+  "figs": [POLFIG, QUADS, QLGR, QUADFIG],
   "interp": ["Por que Pol é natural aqui: um número complexo s − p pode ser escrito como r·e^{jθ}. Multiplicar complexos multiplica os r e SOMA os θ; dividir divide os r e SUBTRAI os θ. Por isso o ângulo de G é soma de ângulos e o módulo é produto de distâncias.",
              "Δx negativo (polo à direita do ponto, como a origem) dá θ maior que 90°: é o caso em que o arctan da calculadora erra e o Pol acerta."],
   "traps": ["Inverter o vetor (polo − s_d em vez de s_d − polo): o ângulo sai 180° errado.", "Esquecer o modo Deg.", "Em polo complexo, o Δy é Im(s_d) − Im(polo), não só Im(s_d)."]}
@@ -210,6 +232,11 @@ P2.insert(2, ROTEIRO)
 WHY2["calc"] = ["<b>A ideia em uma linha:</b> uma seta no plano pode ser descrita de dois jeitos. Pelos passos (anda Δx para o lado e Δy para cima) ou pelo tamanho e direção (anda r na direção θ). Pol troca do primeiro jeito para o segundo; Rec faz o contrário.",
   "<b>Como o Pol calcula:</b> o tamanho é a hipotenusa do triângulo formado por Δx e Δy (Pitágoras: \\(r = \\sqrt{\\Delta x^2 + \\Delta y^2}\\)). A direção é o ângulo desse triângulo, mas corrigido pelo quadrante: se a seta aponta para a esquerda (Δx < 0), o ângulo passa de 90°. Na figura abaixo, as duas setas têm a mesma razão Δy/Δx, e só o Pol percebe que uma aponta para a esquerda.",
   QUADFIG,
+  "<b>Os quadrantes em uma frase:</b> o sinal de Δx diz se a seta vai para a direita (+) ou esquerda (−); o sinal de Δy, se vai para cima (+) ou para baixo (−). Direita e cima: 1º quadrante, 0° a 90°. Esquerda e cima: 2º, 90° a 180°. Esquerda e baixo: 3º, −90° a −180°. Direita e baixo: 4º, 0° a −90°.",
+  QUADS,
+  "<b>No LGR, quase tudo é 1º ou 2º quadrante</b>, porque s_d fica acima do eixo real e os polos e zeros da planta costumam estar no eixo real (Δy > 0). Então a pergunta é só: o polo está à esquerda ou à direita de s_d? À esquerda (Δx > 0): 1º quadrante, ângulo pequeno (abaixo de 90°), arctan direto. À direita (Δx < 0): 2º quadrante, ângulo grande (acima de 90°), 180° − arctan. Bem embaixo: 90°.",
+  QLGR,
+  "<b>Interpretando:</b> quanto mais à direita de s_d o polo está, mais perto de 180° fica o ângulo dele, e mais ele 'puxa' a soma para longe de −180°. É por isso que os polos na origem e perto dela atrapalham o transitório, e por isso o zero do avanço é posto à esquerda: ele contribui com ângulo positivo e equilibra a conta.",
   "<b>Por que o LGR quer tamanho e direção:</b> cada fator de G(s), como (s − p), é exatamente a seta que sai do polo p e chega em s. Quando você multiplica números complexos, os tamanhos se multiplicam e as direções se SOMAM. Quando divide, os tamanhos se dividem e as direções se SUBTRAEM. Como os zeros ficam em cima e os polos embaixo da fração: \\(\\angle G = \\sum\\theta_{zeros} - \\sum\\theta_{polos}\\) e \\(|G| = \\prod r_{zeros} / \\prod r_{polos}\\).",
   POLFIG,
   "<b>Na prática, na prova:</b> monte uma tabela com uma linha por polo/zero: Δx = Re(s_d) − Re(polo), Δy = Im(s_d) − Im(polo), Pol(Δx; Δy) → r e θ. Some os θ (zeros +, polos −) para a condição de ângulo e multiplique os r para a condição de módulo. Polo duplo? A mesma linha conta duas vezes (questão RP1)."]
