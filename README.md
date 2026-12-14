@@ -32,7 +32,7 @@ A pasta `docs/` é o site publicado no GitHub Pages (menu + uma página por mat�
 ```bash
 cd resistencia-dos-materiais && python3 gen_p12.py && python3 theory_p3.py && python3 theory_p12.py && python3 why_res.py && cd ..
 cd acionamentos-eletricos && python3 gen_acion.py && python3 theory_acion.py && python3 why_acion.py && cd ..
-cd teoria-de-controle-1 && python3 gen_tc1.py && python3 theory_tc1.py && cd ..
+cd teoria-de-controle-1 && python3 gen_tc1.py && python3 extra_tc1.py && python3 theory_tc1.py && cd ..
 cd teoria-de-controle-2 && python3 gen_tc2.py && python3 theory_tc2.py && cd ..
 for d in resistencia-dos-materiais acionamentos-eletricos teoria-de-controle-1 teoria-de-controle-2; do python3 shared/build.py $d; done
 ```

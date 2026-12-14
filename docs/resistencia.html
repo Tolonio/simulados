@@ -112,6 +112,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 .enun{font-size:17px}
 .figbox{background:light-dark(#f4f2ee,#1b1916);border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;align-items:center;justify-content:center;min-height:160px}
 .figbox svg{width:100%;height:auto;max-height:240px}
+.figbox.figsvg{display:block}.figsvg svg{display:block;width:100%;max-height:none}.sfigs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}.figcap{display:block;font-size:13px;color:var(--mute);margin-top:6px;line-height:1.4}
 .parts{display:grid;gap:10px;margin-top:16px}
 .part{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;gap:8px;align-items:center}
 .part label{font-weight:700;font-size:15px}
@@ -304,6 +305,7 @@ function barF(f){ const W=360,H=150,x0=40,x1=320,y=72,n=f.segs.length,w=(x1-x0)/
 function pinF(){ const s=`<rect x="60" y="40" width="140" height="16" ${FILL}/><rect x="60" y="104" width="140" height="16" ${FILL}/><rect x="150" y="66" width="150" height="28" ${FILL}/><rect x="168" y="30" width="14" height="100" fill="#c8371e" fill-opacity=".5" stroke="currentColor" stroke-width="2"/><text x="186" y="26" font-size="12.5" fill="currentColor">pino d = 12</text><text x="306" y="84" font-size="12.5" fill="currentColor">P</text><text x="40" y="84" font-size="12.5" fill="currentColor">P</text><text x="240" y="112" font-size="12.5" fill="currentColor">t = 15</text>`;
   return `<svg viewBox="0 0 340 150" role="img" aria-label="Ligação com pino">${s}</svg>`; }
 function fig(f){ if(!f) return ''; const t=f.t; let s='';
+  if(t==='svg') return `<div class="figbox figsvg">${f.svg}${f.cap?`<span class="figcap">${f.cap}</span>`:''}</div>`;
   if(t==='img') return `<div class="figbox figimg"><img src="${esc(f.src)}" alt="${esc(f.alt||'Figura da prova')}" loading="lazy">${f.cap?`<span class="figcap">${esc(f.cap)}</span>`:''}</div>`;
   if(['rect','hollow','T','I','ecc'].includes(t)) s=section(f); else if(t==='beam') s=beam(f.kind); else if(t==='elem') s=elem(f); else if(t==='shaft') s=shaft(f); else if(t==='pulleys') s=pulleys(); else if(t==='col') s=col(f); else if(t==='gbeam') s=gbeam(f); else if(t==='truss') s=trussF(f); else if(t==='bar') s=barF(f); else if(t==='pin') s=pinF();
   return s ? `<div class="figbox">${s}</div>` : ''; }
@@ -330,7 +332,7 @@ function practice(){
     <div class="scroll"><table class="vt"><thead><tr><th>Item</th><th>Você</th><th>Resposta</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
     <div><h3>Enunciado</h3><div class="enun" style="font-size:15px">${q.text}</div></div>
     <div class="hint" style="margin:0"><h3>Fórmulas usadas</h3><ul>${q.hint.map(h=>`<li>${h}</li>`).join('')}</ul></div>
-    <div><h3>Resolução passo a passo</h3><ol class="steps">${q.steps.map(s=>`<li>${s}</li>`).join('')}</ol></div>
+    <div><h3>Resolução passo a passo</h3><ol class="steps">${q.steps.map(s=>`<li>${s}</li>`).join('')}</ol></div>${(q.sfig&&q.sfig.length)?`<div><h3>Gráficos da resolução</h3><div class="sfigs">${q.sfig.map(fig).join('')}</div></div>`:''}
     <div class="interp"><h3>Como interpretar</h3>${q.interp}</div></div>
     <div class="acts"><button class="btn" id="again">Refazer esta</button></div>${nav}</div>`;
 }
@@ -340,7 +342,7 @@ function theory(){
   const ps = S.prova==='G' ? PK : [S.prova]; const T = ps.flatMap(p => D[p]?.th||[]);
   if(!T.length) return `<div class="card empty">Teoria ainda não disponível para esta prova.</div>`;
   return `<nav class="toc">${T.map((t,i)=>`<a href="#t${i}">${esc(t.title)}</a>`).join('')}</nav><div class="th">${T.map((t,i)=>`<section class="card" id="t${i}"><h2>${esc(t.title)}</h2><p class="intro">${t.intro}</p>
-   <div class="fl">${t.f.map(([m,d])=>`<div class="fr"><div class="m">\\[${m}\\]</div><div class="d">${d}</div></div>`).join('')}</div>
+   <div class="fl">${t.f.map(([m,d])=>`<div class="fr"><div class="m">\\[${m}\\]</div><div class="d">${d}</div></div>`).join('')}</div>${t.steps?`<h3>Passo a passo</h3><ol class="steps">${t.steps.map(x=>`<li>${x}</li>`).join('')}</ol>`:''}${(t.figs&&t.figs.length)?`<div class="sfigs">${t.figs.map(fig).join('')}</div>`:''}
    <div class="cols"><div><h3>Como interpretar</h3><ul>${t.interp.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="trap"><h3>Pegadinhas comuns</h3><ul>${t.traps.map(x=>`<li>${x}</li>`).join('')}</ul></div></div></section>`).join('')}</div>`;
 }
 
@@ -434,6 +436,9 @@ const SYNC = (() => {
 })();
 SYNC.wire();
 if(S.topic!=='all' && !bank().some(q=>q.topic===S.topic)) S.topic='all';
+const HASH = {'#teoria':'th','#praticar':'pr','#portras':'wh','#material':'ma','#provas':'fi'};
+const fromHash = () => { const h=(location.hash||'').toLowerCase(); const m=HASH[h.split('-')[0]]; if(!m) return false; S.mode=m; const pv=h.split('-')[1]; if(pv){ const P=pv.toUpperCase(); if(PK.includes(P)) S.prova=P; } return true; };
+fromHash(); window.addEventListener('hashchange', () => { if(fromHash()) render(); });
 document.title = M.title || document.title;
 document.addEventListener('keydown', e => { if(S.mode!=='pr' || e.target.tagName==='INPUT') return; if(e.key==='ArrowRight') $('next')?.click(); if(e.key==='ArrowLeft') $('prev')?.click(); });
 render();
