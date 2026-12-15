@@ -168,23 +168,6 @@ add(id="CP3", topic="pid", title="Projeto de um PD pelo LGR",
            r"(c) \(|s_d| = 5{,}657\), \(|s_d+4| = 4\), \(|s_d+8| = 5{,}657\) → \(K = \mathbf{4}\); \(G_c = 4(s+8)\)"],
     interp="O PD é um zero: adiciona ângulo positivo e puxa o LGR para a esquerda (mais rápido e mais amortecido). Na prática se acrescenta um polo distante para limitar ruído (vira um avanço).")
 
-Ku = 30; wu = math.sqrt(5); Pu = 2*pi/wu
-add(id="ZN1", topic="pid", title="Ziegler-Nichols: método do ganho crítico",
-    text=r"Para \(G(s) = \dfrac{1}{s(s+1)(s+5)}\) com controlador proporcional, determine (a) o ganho crítico \(K_{cr}\), (b) o período crítico \(P_{cr}\) e os parâmetros do PID por Ziegler-Nichols: (c) \(K_p\), (d) \(T_i\) e (e) \(T_d\).",
-    hint=[r"Routh em \(s^3 + 6s^2 + 5s + K = 0\)", r"\(P_{cr} = 2\pi/\omega_{cr}\)", r"PID (2º método de Z-N): \(K_p = 0{,}6K_{cr}\), \(T_i = 0{,}5P_{cr}\), \(T_d = 0{,}125P_{cr}\)"],
-    parts=[{"lab": "(a) K_cr", "unit": "", "v": Ku}, {"lab": "(b) P_cr", "unit": "s", "v": Pu}, {"lab": "(c) K_p", "unit": "", "v": 0.6*Ku}, {"lab": "(d) T_i", "unit": "s", "v": 0.5*Pu}, {"lab": "(e) T_d", "unit": "s", "v": 0.125*Pu}],
-    steps=[r"(a) Linha \(s^1\): \((30 - K)/6 = 0 \Rightarrow K_{cr} = \mathbf{30}\)", T(r"(b) \(6s^2 + 30 = 0 \Rightarrow \omega = \sqrt5\) → \(P_{cr} = 2\pi/\sqrt5 = \mathbf{@p@\ s}\)", p=f(Pu, 3)),
-           T(r"(c) \(K_p = 18\); (d) \(T_i = \mathbf{@a@\ s}\); (e) \(T_d = \mathbf{@b@\ s}\)", a=f(0.5*Pu, 3), b=f(0.125*Pu, 4))],
-    interp="Ziegler-Nichols dá um ponto de partida (costuma gerar ~25% de sobre-elevação), que depois se refina. É útil quando não se tem o modelo: basta levar a malha ao limite de oscilação.")
-
-Lr, Tr = 0.5, 4
-add(id="ZN2", topic="pid", title="Ziegler-Nichols: curva de reação",
-    text=r"A resposta ao degrau unitário de uma planta (ganho estático 1) tem forma de S, com atraso aparente \(L = 0{,}5\) s e constante de tempo \(T = 4\) s (tangente no ponto de inflexão). Pelo 1º método de Ziegler-Nichols, determine para um PID (a) \(K_p\), (b) \(T_i\) e (c) \(T_d\).",
-    hint=[r"1º método (planta com ganho 1): \(K_p = 1{,}2\,T/L\)", r"\(T_i = 2L\), \(T_d = 0{,}5L\)"],
-    parts=[{"lab": "(a) K_p", "unit": "", "v": 1.2*Tr/Lr}, {"lab": "(b) T_i", "unit": "s", "v": 2*Lr}, {"lab": "(c) T_d", "unit": "s", "v": 0.5*Lr}],
-    steps=[r"(a) \(K_p = 1{,}2\cdot4/0{,}5 = \mathbf{9{,}6}\)", r"(b) \(T_i = 2\cdot0{,}5 = \mathbf{1\ s}\)", r"(c) \(T_d = 0{,}5\cdot0{,}5 = \mathbf{0{,}25\ s}\)", r"PID: \(G_c = 9{,}6\left(1 + \dfrac{1}{s} + 0{,}25s\right)\)"],
-    interp="Quanto maior o atraso L em relação a T, mais difícil o controle e menor o ganho permitido. Por isso o ganho proposto é proporcional a T/L.")
-
 add(id="CP4", topic="pid", title="Efeito de cada ação do PID",
     text=r"Escolha o efeito principal de cada ação: (a) acrescentar a ação integral a uma planta tipo 0; (b) acrescentar a ação derivativa; (c) aumentar só o ganho proporcional.",
     hint=[r"I: polo na origem → sobe o tipo", r"D: zero → ângulo positivo, antecipa a tendência do erro", r"P: anda sobre o LGR existente"],

@@ -137,29 +137,6 @@ Q["CP3"]["sfig"] = [f1, f2]
 a, _, _ = polstep("polo", 0, sd); b, _, _ = polstep("polo", complex(-4, 0), sd)
 Q["CP3"]["steps"] = [a, b] + Q["CP3"]["steps"]
 
-# ---------------- ZN1 ----------------
-p = Plane((-7, 2), (-4, 4), title="LGR de K/[s(s+1)(s+5)]: cruza jω em K = 30")
-p.locus([1], [1, 6, 5, 0], kmax=400)
-p.point(complex(0, math.sqrt(5)), "K_cr = 30, ω = √5", dx=-8, anchor="end"); p.point(complex(0, -math.sqrt(5)))
-for z in (0, -1, -5): p.pole(complex(z, 0))
-Kp, Ti, Td = 18, 0.5 * 2 * math.pi / math.sqrt(5), 0.125 * 2 * math.pi / math.sqrt(5)
-num = np.polymul([Kp * Td, Kp, Kp / Ti], [1]); den = np.polyadd(np.polymul([1, 0], [1, 6, 5, 0]), [0, 0] + list(num))
-t, y = step(num, den, 12)
-Q["ZN1"]["sfig"] = [fig(p.svg(), "O ganho crítico é onde o LGR do controle P cruza o eixo jω. Ali a malha oscila sem parar, com período 2π/√5 = 2,81 s."),
-                    fig(response([(t, y, RED, "PID de Z-N")], 12, (0, 1.8), title="Degrau com o PID de Ziegler-Nichols", hlines=[(1, GRAY, "")]), "Sobressinal alto, típico de Z-N: é o ponto de partida, depois você ajusta.")]
-
-# ---------------- ZN2 ----------------
-t, y = step([1], np.polymul([4, 1], np.polymul([0.3, 1], [0.3, 1])), 20)
-dy = np.gradient(y, t); i = int(np.argmax(dy)); m = dy[i]
-L = t[i] - y[i] / m; Tt = 1 / m
-def marks(X, Y):
-    return [f'<line x1="{X(L):.1f}" y1="{Y(0):.1f}" x2="{X(L + Tt):.1f}" y2="{Y(1):.1f}" stroke="{BLUE}" stroke-width="1.6" stroke-dasharray="5 4"/>',
-            f'<text x="{X(L / 2):.1f}" y="{Y(0) - 6:.1f}" font-size="12" font-weight="700" fill="{ORANGE}" text-anchor="middle">L</text>',
-            f'<line x1="{X(L):.1f}" y1="{Y(1.08):.1f}" x2="{X(L + Tt):.1f}" y2="{Y(1.08):.1f}" stroke="{ORANGE}" stroke-width="1.6"/>',
-            f'<text x="{X(L + Tt / 2):.1f}" y="{Y(1.08) - 6:.1f}" font-size="12" font-weight="700" fill="{ORANGE}" text-anchor="middle">T</text>']
-Q["ZN2"]["fig"] = fig(response([(t, y, RED, None)], 20, (0, 1.25), title="Curva de reação (forma em S)", hlines=[(1, GRAY, "valor final")], vlines=[(L, ORANGE, ""), (L + Tt, ORANGE, "")], labels=marks),
-                      "Trace a tangente no ponto de inflexão (tracejado azul). Onde ela corta o 0 dá o atraso L; onde chega ao valor final, L + T. Curva só ilustrativa.")
-
 # ---------------- Moodle Ex. 12 ----------------
 z = -math.log(0.1) / math.sqrt(math.pi ** 2 + math.log(0.1) ** 2); wn = 1 / z; wd = wn * math.sqrt(1 - z * z)
 sd = complex(-1, wd)

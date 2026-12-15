@@ -27,7 +27,7 @@
   "erro": "Erro em regime",
   "lgr": "Lugar das raízes",
   "compensadores": "Avanço e atraso",
-  "pid": "PID e Ziegler-Nichols"
+  "pid": "PID"
  },
  "material": [
   {
@@ -41,7 +41,7 @@
     {
      "file": null,
      "title": "Ogata · Engenharia de Controle Moderno (5ª ed.)",
-     "desc": "Livro-texto. Cap. 2–3: modelagem (mecânicos e elétricos); cap. 5: resposta transitória, Routh e erro em regime; cap. 6: LGR e compensadores de avanço/atraso; cap. 8: PID e Ziegler-Nichols."
+     "desc": "Livro-texto. Cap. 2–3: modelagem (mecânicos e elétricos); cap. 5: resposta transitória, Routh e erro em regime; cap. 6: LGR e compensadores de avanço/atraso; cap. 8: PID (Ziegler-Nichols não cai na prova)."
     }
    ]
   },

@@ -50,11 +50,10 @@ KS = {"topic": "ks", "title": "Resumão: todos os K (o que é cada um)",
         [r"\begin{gathered}K_p = \lim_{s\to0}G_cG\\ K_v = \lim_{s\to0}s\,G_cG\\ K_a = \lim_{s\to0}s^2G_cG\end{gathered}", "<b>Constantes de erro</b> (não são ganhos de controlador!): erro ao degrau 1/(1+K_p), à rampa 1/K_v, à parábola 1/K_a. Use a FTMA inteira, com o compensador."],
         [r"K_p^{novo} = K\cdot\dfrac{z}{p}\cdot K_p^{planta}", "Por isso aparece K·z: no Ex. 12, G_cG = K(s+z)/[(s+p)(s+2)(s+3)] ⇒ K_p = Kz/(6p) = 9 ⇒ <b>Kz = 54p</b>. O atraso multiplica a constante de erro por z/p = β."],
         [r"G_c = K_p + \dfrac{K_i}{s} + K_d\,s", "<b>PID paralelo</b>: K_p ganho proporcional, K_i ganho integral, K_d ganho derivativo. Atenção: este K_p é outro K_p (mesmo símbolo da constante de erro)."],
-        [r"\begin{gathered}G_c = K_p\left(1 + \dfrac{1}{T_is} + T_ds\right)\\ K_i = \dfrac{K_p}{T_i},\quad K_d = K_pT_d\end{gathered}", "<b>PID padrão (Ogata, Ziegler-Nichols)</b>: T_i tempo integral, T_d tempo derivativo. Para passar para a forma paralela, multiplique por K_p."],
+        [r"\begin{gathered}G_c = K_p\left(1 + \dfrac{1}{T_is} + T_ds\right)\\ K_i = \dfrac{K_p}{T_i},\quad K_d = K_pT_d\end{gathered}", "<b>PID padrão (Ogata)</b>: T_i tempo integral, T_d tempo derivativo. Para passar para a forma paralela, multiplique por K_p."],
         [r"\begin{gathered}G_c = \dfrac{K(s+z_1)(s+z_2)}{s}\\ K_d = K,\ K_p = K(z_1+z_2),\ K_i = K\,z_1z_2\end{gathered}", "<b>PID na forma de polos e zeros</b> (a do LGR). Daí saem os produtos K·z: expanda o numerador e compare: K s² + K(z₁+z₂)s + Kz₁z₂, dividido por s."],
         [r"\begin{gathered}\text{PI: } \dfrac{K(s+z)}{s} \Rightarrow K_p = K,\ K_i = Kz\\ \text{PD: } K(s+z) \Rightarrow K_d = K,\ K_p = Kz\end{gathered}", "Mesma ideia para PI e PD: o zero fica em −K_i/K_p (PI) ou em −K_p/K_d (PD)."],
         [r"s(s^2+5s+6) + K_ds^2 + K_ps + K_i = 0", "Na equação característica cada K vira coeficiente de uma potência de s: K_d soma no s², K_p no s¹, K_i é o termo independente. É assim que você comparou coeficientes no Ex. 12."],
-        [r"\begin{gathered}K_p = 0{,}6K_{cr}\\ T_i = 0{,}5P_{cr},\ T_d = 0{,}125P_{cr}\end{gathered}", "<b>K_cr</b>: ganho P que deixa a malha no limite (oscilação sustentada), sai do Routh. Z-N usa K_cr e P_cr para dar K_p, T_i, T_d."],
         [r"\begin{gathered}G_c = K_c\,\alpha\dfrac{Ts+1}{\alpha Ts+1}\\ = K_c\dfrac{s+1/T}{s+1/(\alpha T)}\end{gathered}", "Avanço na forma do Ogata: α < 1 (atraso: β > 1). As duas formas são a mesma coisa; muda só onde o ganho fica escrito."]],
   "interp": ["Como identificar: se a conta tem s → 0, é constante de erro (K_p, K_v, K_a). Se o K multiplica a função do controlador, é ganho (K, K_c, K_p/K_i/K_d do PID).",
              "Produto K·z, K·K_c, K·z₁z₂: é ganho vezes posição de zero (ou ganho vezes ganho). Não separe: muitas vezes a equação só determina o produto, e o outro valor sai de outra equação.",
@@ -86,13 +85,12 @@ P2 = [KS,
         [r"|G_c(s_d)G(s_d)| = 1", "Condição de módulo para achar K_c."]],
   "interp": ["Roteiro do avanço: especificação → s_d → deficiência → escolhe zero → calcula polo → módulo → confere.", "Atraso: escolha z_c bem pequeno (≈ 1/10 da parte real dominante) para não mexer no LGR."],
   "traps": ["Avanço não melhora erro (pode até piorar por reduzir o ganho estático).", "Cancelar polo instável com zero."]},
- {"topic": "pid", "title": "Controladores PID e Ziegler-Nichols",
+ {"topic": "pid", "title": "Controladores PID",
   "intro": "O PID combina três reações ao erro: proporcional (presente), integral (passado) e derivativa (tendência).",
   "f": [[r"G_c = K_p\left(1 + \dfrac{1}{T_is} + T_ds\right) = K_p + \dfrac{K_i}{s} + K_ds", "Formas padrão e paralela."],
         [r"\text{PD: } K(s+z)\quad \text{PI: } K\dfrac{s+z}{s}", "PD = zero (≈ avanço); PI = polo na origem + zero (≈ atraso)."],
-        [r"K_p = 1{,}2\dfrac{T}{L},\ T_i = 2L,\ T_d = 0{,}5L", "Z-N 1º método (curva de reação em S)."],
-        [r"K_p = 0{,}6K_{cr},\ T_i = 0{,}5P_{cr},\ T_d = 0{,}125P_{cr}", "Z-N 2º método (ganho crítico)."]],
-  "interp": ["I sobe o tipo (erro zero ao degrau), D amortece, P anda sobre o LGR.", "Z-N é ponto de partida: costuma dar ~25% de sobre-elevação."],
+],
+  "interp": ["I sobe o tipo (erro zero ao degrau), D amortece, P anda sobre o LGR."],
   "traps": ["Derivativo puro amplifica ruído; na prática filtra-se com um polo.", "Integrador acumula durante saturação (wind-up)."]}]
 
 WHY1 = {
@@ -104,7 +102,7 @@ WHY1 = {
             "Os polos de malha fechada são as raízes de 1 + GH = 0, não os polos de G. A realimentação move os polos, e é isso que permite estabilizar ou acelerar um sistema."],
  "estabilidade": ["A resposta natural de um sistema é uma soma de termos \\(e^{p_it}\\). Se algum polo tem parte real positiva, aquele termo cresce sem limite, não importa o tamanho do coeficiente. Por isso estabilidade é uma questão só dos polos.",
                   "Routh funciona porque ele reconstrói, sem resolver, quantas raízes estão de cada lado do eixo imaginário. Cada troca de sinal na primeira coluna corresponde a uma raiz que 'passou' para a direita.",
-                  "No K crítico, uma linha inteira zera: é o momento exato em que um par de polos está sobre o eixo jω. O polinômio auxiliar dá a frequência dessa oscilação sustentada, que é a mesma usada no 2º método de Ziegler-Nichols."],
+                  "No K crítico, uma linha inteira zera: é o momento exato em que um par de polos está sobre o eixo jω. O polinômio auxiliar dá a frequência dessa oscilação sustentada."],
  "resposta": ["Os polos \\(-\\sigma \\pm j\\omega_d\\) geram \\(e^{-\\sigma t}\\sin(\\omega_dt)\\): σ controla o quão rápido a oscilação morre (por isso \\(t_s = 4/\\sigma\\), pois \\(e^{-4} \\approx 2\\%\\)) e \\(\\omega_d\\) controla quantas vezes ela oscila (por isso \\(t_p = \\pi/\\omega_d\\), meio período).",
                "A sobre-elevação depende só da razão σ/ωd, ou seja, do ângulo dos polos. Por isso no plano s as linhas de ζ constante são retas saindo da origem: qualquer ponto nessa reta tem o mesmo M_p.",
                "Polos dominantes: um polo muito à esquerda gera um termo que some quase instantaneamente, então quem ainda está 'vivo' depois são os polos lentos, perto do eixo jω."],
@@ -119,9 +117,7 @@ WHY2 = {
  "compensadores": ["Se o ponto desejado s_d não está no LGR, a soma de ângulos ali não dá 180°. A diferença é a deficiência angular. Um zero contribui com ângulo positivo e um polo com negativo; no avanço o zero fica mais perto de s_d e 'ganha' a disputa, somando o ângulo que falta.",
                    "O atraso funciona pelo efeito oposto: polo e zero tão próximos entre si (e da origem) que, vistos de s_d, contribuem quase o mesmo ângulo e se anulam. O LGR quase não muda. Mas em s = 0 a razão z/p = β multiplica o ganho estático, e o erro em regime cai β vezes.",
                    "Fisicamente, avanço de fase vem de redes com capacitor em paralelo com o resistor de entrada: o capacitor deixa passar mais as altas frequências e adianta a fase, como a parte D do PID."],
- "pid": ["A parte integral é um polo na origem (tipo +1); a derivativa é um zero (ângulo positivo). Um PID é, no LGR, um polo em 0 mais dois zeros que você posiciona: os zeros moldam o transitório e o polo zera o erro.",
-         "Ziegler-Nichols foi obtido empiricamente: eles mediram muitos processos industriais e acharam regras que davam uma razão de decaimento de 1/4 entre picos sucessivos. Por isso a resposta típica tem ~25% de sobre-elevação.",
-         "No método do ganho crítico, \\(K_{cr}\\) e \\(P_{cr}\\) dizem 'quanto ganho cabe' e 'qual a escala de tempo' do processo; as regras só distribuem esse ganho entre P, I e D com margem de segurança."]}
+ "pid": ["A parte integral é um polo na origem (tipo +1); a derivativa é um zero (ângulo positivo). Um PID é, no LGR, um polo em 0 mais dois zeros que você posiciona: os zeros moldam o transitório e o polo zera o erro."]}
 
 # ---------- acréscimos da P2: calculadora, roteiro com gráficos, K aprofundados ----------
 import sys as _sys, os as _os, math as _m
@@ -222,7 +218,7 @@ KS["steps"] = ["<b>K da planta (ou do LGR).</b> Vem da equação característica
   "<b>T_i e T_d (forma padrão).</b> G_c = K_p(1 + 1/(T_i s) + T_d s), então K_i = K_p/T_i e K_d = K_p·T_d. T_i é o tempo que a parte integral leva para igualar a proporcional com erro constante. T_d é quanto tempo à frente o derivativo 'enxerga': K_p·e(t) + K_d·de/dt ≈ K_p·e(t + T_d).",
   "<b>De onde vem o K·z.</b> Juntando o PID numa fração: G_c = (K_d s² + K_p s + K_i)/s. As raízes do numerador são os zeros do PID. Escrevendo o mesmo numerador fatorado, K(s + z₁)(s + z₂), e expandindo: K_d = K, K_p = K(z₁ + z₂), K_i = K·z₁z₂. PI: K(s + z)/s ⇒ K_p = K, K_i = K·z. PD: K(s + z) ⇒ K_d = K, K_p = K·z.",
   "<b>K·z na constante de erro.</b> Com G_c = K(s + z)/(s + p), em s = 0 o compensador vale K·z/p. Por isso K_p (erro) = (K·z/p)·G(0): no Ex. 12, Kz/(6p) = 9.",
-  "<b>K_cr (Ziegler-Nichols).</b> O maior ganho P antes de instabilizar: a linha s¹ do Routh zera e a linha s² dá a frequência ω_cr. P_cr = 2π/ω_cr. As regras de Z-N só repartem esse 'ganho disponível' entre P, I e D."]
+  "<b>K crítico.</b> O maior ganho antes de instabilizar, onde o LGR cruza o eixo jω: a linha s¹ do Routh zera e a linha s² (polinômio auxiliar) dá a frequência ω da oscilação sustentada."]
 
 KS_WHY.extend(["Repare que todas as condições do LGR são sobre KG(s) = −1. Por isso todo ganho em série (K da planta, K_c, o K do PID fatorado) entra multiplicando: para a malha só existe o produto deles.",
   "A integral vira 1/s porque, em Laplace, \\(\\mathcal L\\{\\int_0^t e\\,d\\tau\\} = E(s)/s\\); a derivada vira s porque \\(\\mathcal L\\{\\dot e\\} = sE(s)\\) com condição inicial nula. É daí que o PID ganha um polo na origem (do I) e até dois zeros (do P e do D juntos).",
