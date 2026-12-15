@@ -100,6 +100,21 @@ Q["CP1"]["sfig"] = [f1, f2, f3, f4]
 a, _, _ = polstep("polo", 0, sd); b, _, _ = polstep("polo", complex(-2, 0), sd)
 Q["CP1"]["steps"] = [a, b] + Q["CP1"]["steps"] + [r"Confira o polo com Pol: <b>Pol(2; 3,464)</b> (vetor de −4 até \(s_d\)) dá \(\theta = 60°\) ✓ e \(r = 4\) = \(|s_d + 4|\)"]
 
+# ---------------- CP5 (folha) ----------------
+sd = complex(-2, 4 * math.sqrt(0.75))
+p = Plane((-5, 1), (-1, 4.5), title="Vetores até p_d = −2 + j3,46 (como na folha)")
+p.line(0, complex(-2.4, 2.4 * math.sqrt(3)), color=GRAY, dash="5 4")
+p.vector(0, sd, color=ORANGE, label="p1: 120°, ℓ = 4", lab_dx=8, arc_r=18)
+p.vector(complex(-2, 0), sd, color=GREEN, label="p2 = zc: 90°, ℓ = 3,46", lab_dx=6, lab_at=0.25, arc_r=14)
+p.vector(complex(-4, 0), sd, color=BLUE, label="pc: 60°, ℓ = 4", lab_dx=-96, lab_at=0.5, arc_r=16)
+p.point(sd, "p_d", dx=8)
+p.pole(0); p.pole(complex(-2, 0)); p.zero(complex(-2, 0)); p.pole(complex(-4, 0), color=BLUE)
+fA = fig(p.svg(), "O zero do compensador fica em cima do polo −2 (cancelamento). Ângulo: 90° − 120° − 90° − θpc = −180° ⇒ θpc = 60°; o triângulo azul dá |pc| = 2 + 3,46/tan 60° = 4.")
+t, y1 = step([4], [1, 2, 4], 6); _, y2 = step([16], [1, 4, 16], 6)
+fB = fig(response([(t, y1, GRAY, "sem compensador (ωn = 2)"), (t, y2, RED, "com avanço (ωn = 4)")], 6, (0, 1.3), title="Degrau em malha fechada", hlines=[(1, GRAY, "")]),
+         "Mesmo sobressinal (ζ = 0,5), e o Ts cai de 4 s para 2 s: foi exatamente isso que fixou ωn = 4.")
+Q["CP5"]["sfig"] = [fA, fB]
+
 # ---------------- CP2 ----------------
 p = Plane((-3, 0.5), (-2, 2), title="LGR antes (cinza) e com o atraso (cor)", grid=0.5)
 p.locus([1.06], [1, 3, 2, 0], kmax=60, color=GRAY)

@@ -152,6 +152,29 @@ add(id="CP1", topic="compensadores", title="Compensador de avanço pelo LGR",
            r"\(G_c = 4\dfrac{s+2}{s+4}\); confira: \(s^2 + 4s + 16 = 0\) ⇒ \(\zeta = 0{,}5,\ \omega_n = 4\) ✓"],
     interp="O avanço 'empurra' o LGR para a esquerda, deixando o sistema mais rápido com o mesmo amortecimento. Cancelar um polo só é seguro se ele for estável e conhecido.")
 
+wd5 = 4*math.sqrt(1-0.25)
+add(id="CP5", topic="compensadores", title="Avanço pelo LGR, do jeito da folha (cálculo do ωn incluído)",
+    text=r"A planta \(G(s) = \dfrac{4}{s(s+2)}\) está em realimentação unitária. Quer-se manter o amortecimento \(\zeta = 0{,}5\), mas com o <b>tempo de acomodação pela metade</b> (critério de 2%). Projete um avanço \(G_c(s) = K_c\dfrac{s+z_c}{s+p_c}\) cujo zero cancela o polo em −2. Determine (a) o \(\omega_n\) do sistema sem compensador, (b) o \(\omega_n\) desejado, (c) \(\omega_d\) dos polos desejados, (d) o ângulo \(\theta_{p_c}\) que o polo do compensador precisa dar, (e) \(|p_c|\) e (f) \(K_c\).",
+    hint=[r"Sem compensador: \(\dfrac{G}{1+G} = \dfrac{4}{s^2+2s+4}\) → compare com \(s^2 + 2\zeta\omega_n s + \omega_n^2\)",
+          r"\(T_s(2\%) = \dfrac{4}{\zeta\omega_n} = \dfrac{4}{\sigma}\): metade do \(T_s\) ⇒ dobro de \(\sigma = \zeta\omega_n\) ⇒ (com o mesmo ζ) dobro de \(\omega_n\)",
+          r"\(\omega_d = \omega_n\sqrt{1-\zeta^2}\), \(p_d = -\sigma \pm j\omega_d\)",
+          r"Condição de ângulo: \(\theta_{z_c} - \theta_{p_1} - \theta_{p_2} - \theta_{p_c} = \pm180°\)",
+          r"Condição de módulo: \(K_c = \dfrac{\ell_{p_1}\,\ell_{p_2}\,\ell_{p_c}}{K\,\ell_{z_c}}\) (ℓ = distância de cada polo/zero até \(p_d\))"],
+    parts=[{"lab": "(a) ω_n atual", "unit": "rad/s", "v": 2}, {"lab": "(b) ω_n desejado", "unit": "rad/s", "v": 4},
+           {"lab": "(c) ω_d", "unit": "rad/s", "v": wd5}, {"lab": "(d) θ_pc", "unit": "°", "v": 60},
+           {"lab": "(e) |p_c|", "unit": "", "v": 4}, {"lab": "(f) K_c", "unit": "", "v": 4}],
+    steps=[r"<b>De onde vem o ωn.</b> Malha fechada sem compensador: \(\dfrac{4}{s^2+2s+4}\). Comparando com \(s^2 + 2\zeta\omega_n s + \omega_n^2\): \(\omega_n^2 = 4 \Rightarrow \omega_n = \mathbf{2\ rad/s}\) (a) e \(2\zeta\omega_n = 2 \Rightarrow \zeta = 0{,}5\)",
+           r"Hoje: \(\sigma = \zeta\omega_n = 1\) e \(T_s = 4/\sigma = 4\) s. Metade disso: \(T_s = 2\) s ⇒ \(\sigma = 4/2 = 2\)",
+           r"(b) Mesmo ζ: \(\omega_n = \dfrac{\sigma}{\zeta} = \dfrac{2}{0{,}5} = \mathbf{4\ rad/s}\) (é o dobro do original). Na folha: \(\omega_n\zeta = \sigma = 2\)",
+           r"(c) \(\omega_d = \omega_n\sqrt{1-\zeta^2} = 4\sqrt{1-0{,}5^2} = \mathbf{3{,}46\ rad/s}\) ⇒ \(p_d = -2 \pm j3{,}46\)",
+           r"Avanço: \(|z_c| < |p_c|\). Zero cancela o polo da planta: \(z_c = -2\). Ângulos até \(p_d\) (medidos a partir do eixo real positivo):",
+           r"\(p_1 = 0\): \(\ell_{p_1} = 4\), \(\theta_{p_1} = 120°\) · \(p_2 = -2\): \(\ell_{p_2} = 3{,}46\), \(\theta_{p_2} = 90°\) · \(z_c = -2\): \(\ell_{z_c} = 3{,}46\), \(\theta_{z_c} = 90°\)",
+           r"(d) \(\theta_{z_c} - \theta_{p_1} - \theta_{p_2} - \theta_{p_c} = -180°\): \(90° - 120° - 90° - \theta_{p_c} = -180° \Rightarrow \theta_{p_c} = \mathbf{60°}\)",
+           r"(e) Triângulo do polo \(p_c\) até \(p_d\): \(\tan60° = \dfrac{3{,}46}{|p_c| - 2} = \sqrt3 \Rightarrow |p_c| - 2 = \dfrac{3{,}46}{1{,}73} = 2 \Rightarrow |p_c| = \mathbf{4}\) (polo em −4, \(\ell_{p_c} = 4\))",
+           r"(f) Módulo: \(\dfrac{K_c\,K\,\ell_{z_c}}{\ell_{p_1}\ell_{p_2}\ell_{p_c}} = 1 \Rightarrow K_c = \dfrac{4\cdot3{,}46\cdot4}{4\cdot3{,}46} = \mathbf{4}\)",
+           r"\(G_c(s) = 4\dfrac{s+2}{s+4}\). FTMA: \(G_cG = 4\dfrac{\cancel{(s+2)}}{s+4}\cdot\dfrac{4}{s\cancel{(s+2)}} = \dfrac{16}{s(s+4)}\) → MF \(s^2+4s+16\): \(\omega_n = 4\), \(\zeta = 0{,}5\) ✓"],
+    interp="Regra prática para achar ωn: a especificação quase sempre vem como ζ (ou sobressinal) e Ts. Do Ts sai σ = ζωn (4/Ts no critério de 2%, 3/Ts no de 5%), e ωn = σ/ζ. 'Mesmo ζ e metade do Ts' é o mesmo que 'dobrar ωn'. É a mesma conta da CP1, só que pela condição de ângulo direta (como na folha) em vez da deficiência angular.")
+
 Kv0 = 1.06/2; beta = 5/Kv0
 add(id="CP2", topic="compensadores", title="Compensador de atraso para reduzir o erro",
     text=r"Para \(G(s) = \dfrac{1{,}06}{s(s+1)(s+2)}\), quer-se aumentar a constante de velocidade para \(K_v \approx 5\) sem mexer muito nos polos dominantes. Determine (a) o \(K_v\) atual, (b) a razão \(\beta = z_c/p_c\) do atraso e (c) o polo \(p_c\) se o zero for colocado em −0,05.",
