@@ -68,11 +68,13 @@ TC1 = {
   'z_c': 'zero do compensador', 'p_c': 'polo do compensador', '\\theta_z': 'ângulo do zero até o polo desejado', '\\theta_p': 'ângulo do polo até o polo desejado', '\\phi': 'ângulo que falta (deficiência angular)',
   'K_v': 'constante de erro de velocidade = lim s·G(s)', 'K_a': 'constante de erro de aceleração = lim s²·G(s)',
   'K_cr': 'ganho crítico (oscilação sustentada)', 'P_cr': 'período da oscilação crítica (s)', '\\sigma_a': 'centroide das assíntotas', '\\theta_a': 'ângulo das assíntotas',
-  'm': 'massa (kg)', 'b': 'coeficiente de atrito viscoso (N·s/m)', 'k': 'constante da mola (N/m)', 'R': 'resistência (Ω) ou referência', 'C': 'capacitância (F) ou saída', 'L': 'indutância (H)',
+  'm': 'número de zeros de malha aberta (no LGR, n − m = nº de assíntotas)', 'n': 'número de polos de malha aberta', 'k': 'inteiro 0, 1, 2, … (um ângulo de assíntota para cada k)', 'b': 'coeficiente de atrito viscoso (N·s/m)', 'R': 'resistência (Ω) ou referência', 'C': 'capacitância (F) ou saída', 'L': 'indutância (H)',
   'a_0': 'termo independente do polinômio característico', 'e_degrau': 'erro em regime para degrau', 'e_rampa': 'erro em regime para rampa',
   '\\beta': 'fator do compensador de atraso (relação zero/polo)', 'K_c': 'ganho do compensador (multiplica o ganho da planta)', '\\alpha': 'fator do avanço (α < 1)', 'z': 'zero', 'p': 'polo',
  },
  'erro': {'K_p': 'constante de erro de posição = lim G(s) com s → 0'},
+ 'modelagem': {'m': 'massa (kg)', 'k': 'constante da mola (N/m)'},
+ 'estabilidade': {'n': 'grau do polinômio característico (a_n é o coeficiente de sⁿ)'},
 }
 TC2 = {
  '*': {

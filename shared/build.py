@@ -45,7 +45,7 @@ for k, _ in meta['provas']:
     th = {x['topic']: x for x in D[k].get('th', [])}
     for x in D[k]['q']:
         hm = [m for h in x['hint'] for m in math_parts(h)]
-        hs = set(keyset(hm))
+        hs = set(keyset([m for h in x['hint'] for m in math_parts(h, clean=False)]))
         cand = []
         for fx in th.get(x['topic'], {}).get('f', []):
             fs = keyset([fx[0]]); ov = len(hs & set(fs))
