@@ -14,7 +14,7 @@ e **Material** (índice dos PDFs da disciplina; no executável os PDFs abrem com
 | CIV107 Resistência dos Materiais | `resistencia-dos-materiais/` | P1, P2, P3 | 58 |
 | CAT169 Acionamentos Elétricos | `acionamentos-eletricos/` | P1, P2, P3 | 23 |
 | CAT141 Teoria de Controle I (Ogata) | `teoria-de-controle-1/` | P1, P2 | 20 |
-| CAT183 Teoria de Controle II (controle digital) | `teoria-de-controle-2/` | P1, P2 | 15 |
+| CAT183 Teoria de Controle II (controle digital) | `teoria-de-controle-2/` | P1, P2 | 24 |
 | CAT166 Teoria de Controle III (resposta em frequência e controle moderno) | `teoria-de-controle-3/` | P1, P2 | 16 |
 | BCC342 Introdução à Otimização | `otimizacao/` | P1, P2 | 23 |
 
@@ -33,7 +33,7 @@ A pasta `docs/` é o site publicado no GitHub Pages (menu + uma página por mat�
 cd resistencia-dos-materiais && python3 gen_p12.py && python3 theory_p3.py && python3 theory_p12.py && python3 why_res.py && cd ..
 cd acionamentos-eletricos && python3 gen_acion.py && python3 theory_acion.py && python3 why_acion.py && cd ..
 cd teoria-de-controle-1 && python3 gen_tc1.py && python3 extra_tc1.py && python3 theory_tc1.py && cd ..
-cd teoria-de-controle-2 && python3 gen_tc2.py && python3 theory_tc2.py && cd ..
+cd teoria-de-controle-2 && python3 gen_tc2.py && python3 gen_p2_251.py && python3 steps_tc2.py && python3 gen_p2_foto.py && python3 theory_tc2.py && cd ..
 for d in resistencia-dos-materiais acionamentos-eletricos teoria-de-controle-1 teoria-de-controle-2; do python3 shared/build.py $d; done
 ```
 
